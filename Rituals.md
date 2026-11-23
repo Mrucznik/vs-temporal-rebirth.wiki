@@ -38,7 +38,7 @@ Candidates are: players who are out of lives and **online** (Ghost, Spectator, Z
 
 ## After the ritual
 
-- `Ritual.ReviveAt` says where the revived player appears: `Caster` (next to you), `InPlace` (where they are, at the nearest safe spot on the ground, with no teleport), `Body` (where they died), `Spawn` (their spawn point). For a banned or offline player it happens at their next login.
+- `Ritual.ReviveAt` says where the revived player appears: `Caster` (two blocks from you, towards the block you used the gear on, on free ground; never inside you), `InPlace` (where they are, at the nearest safe spot on the ground, with no teleport), `Body` (where they died), `Spawn` (their spawn point). For a banned or offline player it happens at their next login.
 - `Ritual.CooldownHours` is the break before **the same person** can be revived by a ritual again (`0` = none). If you try too early you are told when (`Messages.RitualCooldown`).
 - The returned player has `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent` as for any return ([Time and Return](Time-and-Return)).
 
