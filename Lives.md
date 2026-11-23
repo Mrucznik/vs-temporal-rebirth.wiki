@@ -38,7 +38,9 @@ A gear gives no lives in these cases:
 | `Downs` | Needs the [Downed](Compatibility#downed) mod. Being downed takes one life. With 3 lives, 3 downs are possible, and the next fatal hit is the last. A death after a down costs no life, and the player respawns. A death without a down costs one life. |
 | `DownsFinalDeath` | Needs Downed. Being downed takes one life. A death takes **all** remaining lives. |
 
-![Bleeding out: Downs and DownsFinalDeath](images/W3.gif)
+![Downs: a bleed-out costs a life, the player respawns](images/W3-downs.gif)
+
+![DownsFinalDeath: a bleed-out with no lives left makes a ghost](images/W3-final.gif)
 
 Without the Downed mod, both `Downs` values work as `Deaths`. The server log shows a warning. The answers to `/rebirth preset`, `/rebirth config` and `/rebirth import` also show a reminder. A change of `Lives.Count` does not change the lives of any player. Being downed while out of lives costs nothing.
 
