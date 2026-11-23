@@ -33,9 +33,7 @@ By default you have a tinted body and a glow. All players see it.
 - For 5 seconds after you rise, nothing can hurt you.
 - Some servers kill the zombie just before the time ends. See [Exile](Exile).
 
-![A zombie by day and by night](images/T6.gif)
 
-![A zombie in lava and in water](images/T8.gif)
 
 ## When you come back
 

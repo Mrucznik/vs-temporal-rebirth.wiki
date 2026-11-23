@@ -157,7 +157,6 @@ The place is the area where a player out of lives must stay. `Place.*` applies t
 
 `Place.Radius` sets how far from the start place the player can go. The area is a sphere around the start place. The unit is blocks. `0` means no limit. `Place.Radius` does not apply to `Zone`.
 
-![The barrier](images/T3.gif)
 
 The barrier is the boundary of the place. The player's own client stops the player at the barrier. The server checks every second. It moves back a player who is more than 8 blocks outside the barrier (for example after an admin teleport or lag). In a sphere, a walking player returns to the last position inside. A ghost lands on the barrier at the point where it was heading. From a very large distance, it lands at the center. In a zone, a player with no known position inside (for example after a restart) is moved back to the zone. `Messages.TooFar` tells the player the reason. The message appears at most every 15 seconds.
 
@@ -200,7 +199,6 @@ With `Place.At = Zone`, the zone is the sum of all land claims that are shared w
 
 The zombie limits also apply. `Place.Access` applies to Zombie and Player.
 
-![A zone of claims, the player held inside](images/T4.gif)
 
 To create a zone, run these commands. The configurator writes them for your group name. Stand in opposite corners for `start` and `end`:
 

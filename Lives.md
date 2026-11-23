@@ -35,7 +35,9 @@ By default every death costs one life. If your server uses the [Downed](Compatib
 - **Being downed costs a life.** With 3 lives you can be downed 3 times. The next fatal hit is your last. A death after a down costs nothing more.
 - **Being downed costs a life, and a death costs all your lives.** An actual death ends all your lives at once.
 
-![Bleeding out](images/W3.gif)
+![Bleeding out with lives left](images/W3-downs.gif)
+
+![Bleeding out with no lives left](images/W3-final.gif)
 
 Being downed while you are out of lives costs nothing. Ask your admin which rule your server uses.
 
