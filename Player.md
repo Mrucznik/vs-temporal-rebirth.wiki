@@ -22,7 +22,7 @@ This form is for penalties that are about circumstances rather than rules: a lon
 
 - **Dying in exile does not free you.** The player rises again at their place, the clock keeps running.
 - For 5 seconds after they rise nothing can hurt them, see [Time and Return](Time-and-Return#protection-after-rising).
-- A normal player with no distance limit and no zone hardly notices the penalty. The `Exile` preset has `Place.Radius = 0`, so they can walk away from the marked place. Set a radius or use a zone to hold them.
+- A normal player with no distance limit and no zone hardly notices the penalty. The `Exile` preset sets `Place.Radius = 128`, so they stay within 128 blocks of the marked place. With `Place.Radius = 0` they could walk away; set a radius or use a zone to hold them.
 - Players out of lives cannot perform rituals.
 
 ## See also

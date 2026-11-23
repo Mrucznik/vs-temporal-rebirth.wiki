@@ -9,7 +9,7 @@ A preset is a set of values for everything about what happens after the last lif
 | `Classic` | The default, equal to 0.6.x behaviour | Ghost where they died | until 06:00 the next day | at rifts |
 | `Rescue` | For a team | Ghost where they died | until someone performs a ritual | anywhere (after `/rebirth target`) |
 | `Undead` | Stay in the game | Zombie, no distance limit | until 06:00 the next day | next to the zombie, revives them on the spot |
-| `Exile` | Survive far away | Normal player at the marked `start` place, no distance limit | 24 h, then dies and returns with all lives | off |
+| `Exile` | Survive far away | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then dies and returns with all lives | off |
 | `Timeout` | A break | Banned | 24 h | at rifts lifts the ban |
 | `Hardcore` | No mercy | Banned | 7 days | off |
 
@@ -25,7 +25,7 @@ Values in **bold** are set by the preset; the others are the defaults.
 | `Zombie.CanUseItems` | false | false | false | false | false | false |
 | `Zombie.Glow` | true | true | true | true | true | true |
 | `Place.At` | Body | Body | Body | **Fixed** | Body | Body |
-| `Place.Radius` | 24 | 24 | **0** | **0** | 24 | 24 |
+| `Place.Radius` | 24 | 24 | **0** | **128** | 24 | 24 |
 | `Place.Group` | afterlife | afterlife | afterlife | afterlife | afterlife | afterlife |
 | `Place.Access` | All | All | All | All | All | All |
 | `Time.Duration` | next day 06:00 | **forever** | next day 06:00 | **24h** | **24h** | **7d** |
@@ -60,7 +60,7 @@ Values in **bold** are set by the preset; the others are the defaults.
 - **Classic**: the safe default. A death is a long pause, and a gear plus a rift shortens it.
 - **Rescue**: small groups that always have someone around. The ghost waits forever, so nobody is lost for good as long as one friend has a spare gear.
 - **Undead**: players who should keep playing, but weakened: they cannot use items, open chests or build.
-- **Exile**: the penalty is a trip. The player is moved to the marked place, plays normally, and at the end of the 24 hours dies (the items drop by the world's rules) and comes back with all starting lives. This preset has **no distance limit** (`Place.Radius` 0), so the player may walk away from the marked place. Set a radius, or use a zone, if you want them held.
+- **Exile**: the penalty is a trip. The player is moved to the marked place, plays normally, and at the end of the 24 hours dies (the items drop by the world's rules) and comes back with all starting lives. The player is held within **128 blocks** of the marked place (`Place.Radius` 128). Raise or lower the radius, or use a zone, to change that.
 - **Timeout** and **Hardcore**: the player cannot join at all. `Timeout` lets friends lift the ban at a rift. `Hardcore` has no ritual: only the time (or an admin) frees them.
 
 See [Afterlife Forms](Afterlife-Forms) for each form in detail.

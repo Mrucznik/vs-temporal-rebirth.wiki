@@ -27,7 +27,7 @@ The player's own client stops them at the edge: the wall is almost invisible fro
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
 | `Place.At` | `Body`, `Spawn`, `Fixed`, `Zone` | `Body` | Exile: `Fixed` |
-| `Place.Radius` | whole number 0…10000; `0` = no limit | `24` | Undead: `0`; Exile: `0` |
+| `Place.Radius` | whole number 0…10000; `0` = no limit | `24` | Undead: `0`; Exile: `128` |
 <!-- /settings -->
 
 ![Setting the start place](images/W12.gif)
@@ -89,7 +89,7 @@ Notes:
 
 ## Exile
 
-"Exile" is a way of using these settings: the player lives on in a distant place for a while. The `Exile` preset is `OutOfLives = Player`, `Place.At = Fixed`, `Place.Radius = 0`, 24 hours, `Return.DieAtEnd`. Its radius is 0, so the marked place is where the exile starts, not a fence. Combine `Fixed` with a radius, or use a zone, for a fence. See [Player](Player) and [Time and Return](Time-and-Return).
+"Exile" is a way of using these settings: the player lives on in a distant place for a while. The `Exile` preset is `OutOfLives = Player`, `Place.At = Fixed`, `Place.Radius = 128`, 24 hours, `Return.DieAtEnd`. Its radius of 128 blocks is a loose fence around the marked place: the exile cannot simply walk away. Change the radius, or use a zone, for a different fence. See [Player](Player) and [Time and Return](Time-and-Return).
 
 Dying in exile does not free the player:
 
