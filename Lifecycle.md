@@ -2,7 +2,6 @@
 
 After a player loses the last life, the penalty has three phases: **Dying**, **Serving** and **Returning**. The server saves the phase with the world. A logout, a crash or a restart does not lose it. The phase names are internal. Players do not see them.
 
-![Relogging during every transition](images/T9.gif)
 
 ```mermaid
 stateDiagram-v2

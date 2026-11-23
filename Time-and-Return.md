@@ -53,7 +53,6 @@ The player and all other players receive messages: `Messages.Returned` and `Mess
 
 ## Protection after rising
 
-![Five seconds of protection after rising](images/T10.gif)
 
 A zombie or a normal player who the mod has just put at the place cannot take damage for **5 seconds**. This protection applies at the **start** of the penalty, when the player rises after death. The mod gives no protection after the return. At the same moment the mod makes sure that the player stands on safe ground. A second quick death moves the player to the spawn point ([Place and Exile](Place-and-Exile#edge-cases)).
 

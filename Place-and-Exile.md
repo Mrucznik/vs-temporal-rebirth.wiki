@@ -19,7 +19,6 @@ The place is the area where a player out of lives must stay. `Place.*` applies t
 
 ### The barrier
 
-![The barrier](images/T3.gif)
 
 The barrier is the boundary of the place. The player's own client stops the player at the barrier. From far away the barrier is almost invisible. It becomes visible when the player is close, and it glows where the player touches it. The server checks every second. It moves back a player who is more than 8 blocks outside the barrier (for example after an admin teleport or lag).
 
@@ -66,7 +65,6 @@ With `Place.At = Zone`, the zone is the sum of all land claims that are shared w
 
 The [zombie](Zombie) limits also apply. Ghosts and spectators cannot touch anything. `Place.Access` applies to Zombie and Player.
 
-![A zone of claims, the player held inside](images/T4.gif)
 
 To create a zone, run these commands. The configurator writes them for your group name. Stand in opposite corners for `start` and `end`:
 

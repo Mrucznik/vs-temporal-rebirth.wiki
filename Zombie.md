@@ -32,9 +32,7 @@ The limits also apply in a [zone](Place-and-Exile#zones-from-land-claims). `Plac
 
 ## Day, night, lava and water
 
-![A zombie by day and by night](images/T6.gif)
 
-![A zombie in lava and in water](images/T8.gif)
 
 ## Edge cases
 
