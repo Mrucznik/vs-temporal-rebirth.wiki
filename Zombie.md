@@ -1,46 +1,46 @@
 # Zombie
 
-A zombie walks, with limits. Set `OutOfLives = Zombie` (preset `Undead`).
+A zombie walks around, but with limits.
 
 ![A zombie: glow, failing to open a chest](images/W8.gif)
 
-## Behavior
+## What you can do
 
-A zombie is a survival player who is out of lives. It can walk, fight and take damage. Without `Zombie.CanUseItems` the zombie:
+- Walk, fight and take damage.
+- Attack with bare hands.
 
-- cannot use an item in the hand,
-- cannot pick up items from the ground,
-- cannot use blocks (chests, doors and similar),
-- cannot place or break blocks,
-- cannot interact with creatures (no mounting, feeding or trading).
+## What you cannot do
 
-A zombie **can attack with bare hands**. An attack with an item in the hand is refused.
+If your server uses the default rules, you cannot:
 
-With `Zombie.CanUseItems = true` these limits do not apply. Only the place and the time limit the zombie.
+- use an item that you hold,
+- pick up items from the ground,
+- open chests, doors and other blocks,
+- place or break blocks,
+- use creatures (no riding, feeding or trading),
+- attack with an item in your hand.
 
-`Zombie.Glow` tints the body and adds a glow. All players see it. With `Zombie.Glow` off, other players see a normal player.
+Your server can allow items. You also cannot leave your place. Your place can be a land claim area. There you still follow the zombie rules.
 
-The limits also apply in a [zone](Place-and-Exile#zones-from-land-claims). `Place.Access` can allow use or building in the zone, but the zombie rules still stop the zombie.
+## What other players see
 
-<!-- settings: OutOfLives, Zombie.CanUseItems, Zombie.Glow -->
-| Key | Values | Default | Presets that change it |
-|---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
-| `Zombie.CanUseItems` | `true`, `false` | `false` | — |
-| `Zombie.Glow` | `true`, `false` | `true` | — |
-<!-- /settings -->
+By default you have a tinted body and a glow. All players see it.
 
-## Day, night, lava and water
+## Other rules
 
+- If you die as a zombie, you lose no life. You rise again as a zombie. The timer continues.
+- If you die within 60 seconds after you rise, the game may move you to your spawn point.
+- For 5 seconds after you rise, nothing can hurt you.
+- Some servers kill the zombie just before the time ends. See [Exile](Exile).
 
+![A zombie by day and by night](images/T6.gif)
 
-## Edge cases
+![A zombie in lava and in water](images/T8.gif)
 
-- A zombie that dies loses no life and is not freed. It rises again as a zombie, and the timer continues. If it dies within 60 seconds after it rises and `Place.At` is `Body`, the mod moves it to its spawn point.
-- For 5 seconds after it rises, nothing can hurt the zombie. See [Time and Return](Time-and-Return#protection-after-rising).
-- `Return.DieAtEnd` makes the zombie die just before the time ends. See [Time and Return](Time-and-Return).
-- The `Undead` preset sets `Place.Radius = 0`. The zombie then has no distance limit.
+## When you come back
 
-## See also
+See [Coming back](Coming-Back). Friends can bring you back sooner with a [ritual](Rituals).
 
-[Player](Player) | [Place and Exile](Place-and-Exile) | [Afterlife Forms](Afterlife-Forms)
+## For admins
+
+Settings for zombies: [Settings Guide](Settings-Guide#forms).

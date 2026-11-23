@@ -1,5 +1,7 @@
 # Messages and Translations
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 The mod shows its texts in the language of the player. An admin can replace each text.
 
 ## Languages

@@ -1,5 +1,7 @@
 # Commands and Permissions
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 All commands start with `/rebirth`. A player needs the `chat` privilege, which every player has. The server console can use every command.
 
 ## Commands

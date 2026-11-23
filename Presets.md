@@ -1,5 +1,7 @@
 # Presets
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 A preset is a set of values for all settings of the penalty: the form, the place, the time, the return and the ritual. A preset does not change the Lives, Admin and Messages settings.
 
 ## The six presets
@@ -63,4 +65,4 @@ Values in **bold** are set by the preset. The other values are the defaults.
 - **Exile:** the mod moves the player to the marked place. The player plays normally for 24 hours within 128 blocks of that place (`Place.Radius`). At the end the player dies (the items drop by the world's rules) and returns with all starting lives.
 - **Timeout** and **Hardcore:** the player cannot join. In `Timeout`, a ritual at a rift lifts the ban. In `Hardcore` there is no ritual. Only the time or an admin ends the ban.
 
-See [Afterlife Forms](Afterlife-Forms) for each form.
+See [Afterlife Forms](Afterlife-Forms) for the player view of each form and the [Settings Guide](Settings-Guide#forms) for the settings.

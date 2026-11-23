@@ -1,5 +1,7 @@
 # Configuration
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 The mod keeps all settings in one file: `ModConfig/temporalrebirth.json` in the data folder of the server. You can edit the file, change settings in game with [commands](Commands-and-Permissions), or create a file in the web configurator.
 
 ## The file

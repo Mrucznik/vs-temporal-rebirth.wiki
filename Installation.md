@@ -1,5 +1,7 @@
 # Installation
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 ## Requirements
 
 - Vintage Story **1.22.7**. The mod declares this version as its dependency.
@@ -26,7 +28,7 @@ At the first start the server writes `ModConfig/temporalrebirth.json` in its dat
 ## First-time setup
 
 1. **Choose a preset.** The default is `Classic`. See the table below.
-2. **Mark the places that the preset needs.** Stand on the point and run `/rebirth point set start`. Use `return` or `ritual` instead of `start` if your settings need them. When a needed place is missing, the answer to the command says so. See [Place and Exile](Place-and-Exile#marked-places).
+2. **Mark the places that the preset needs.** Stand on the point and run `/rebirth point set start`. Use `return` or `ritual` instead of `start` if your settings need them. When a needed place is missing, the answer to the command says so. See [Place and Exile](Settings-Guide#marked-places).
 3. **Check the result.** Run `/rebirth config show`. Then test a death with a spare character: run `/rebirth setlives <player> 0` and kill the player. See the [FAQ](FAQ).
 4. **Decide who can use admin commands.** See [Commands and Permissions](Commands-and-Permissions#privileges).
 

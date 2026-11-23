@@ -1,12 +1,14 @@
 # Compatibility
 
+This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
+
 ## Downed
 
 The mod supports [Downed](https://mods.vintagestory.at/downed) but does not need it. The mod reads the state of Downed from the attributes of the player and runs `/downed revive`. It does not reference the code of Downed.
 
 With Downed installed:
 
-- `Lives.Count` can be `Downs` or `DownsFinalDeath`. Being downed then takes a life. See [Lives](Lives#what-costs-a-life-livescount). Without Downed these values work as `Deaths`. The server log shows a warning. The answers to `/rebirth preset`, `config` and `import` show a reminder.
+- `Lives.Count` can be `Downs` or `DownsFinalDeath`. Being downed then takes a life. See [Lives](Settings-Guide#lives). Without Downed these values work as `Deaths`. The server log shows a warning. The answers to `/rebirth preset`, `config` and `import` show a reminder.
 - With `Deaths`, being downed costs nothing. Only the death that follows (bleeding out, giving up, execution) counts.
 - A downed player cannot perform a [ritual](Rituals).
 - Being downed while out of lives costs nothing and does not end the penalty. When the player returns, the mod stands the player up (`/downed revive`). The player then does not lose the life that the player gets at the return.
@@ -34,7 +36,7 @@ If the log shows "Lives, ghosts and rituals are DISABLED", the mod needs an upda
 
 - **Game mode changes:** the mod switches players between spectator and survival with the game's command `/player <name> gamemode ...`. The mod runs it as the server console. Other systems see a normal game mode change.
 - **Rifts:** `Ritual.Where = Rift` needs rifts to be on in the world. They are on by default.
-- **Land claims:** zones use the game's claims and groups ([Place and Exile](Place-and-Exile#zones-from-land-claims)). Other claims inside a zone keep their own rules.
+- **Land claims:** zones use the game's claims and groups ([Place and Exile](Settings-Guide#zones-from-land-claims)). Other claims inside a zone keep their own rules.
 - **`temporalGearRespawnUses`:** with `Lives.PerGear = -1`, the number of lives per gear is the value of this world setting. If it is 0, the game does not let gears set the spawn point and the mod gives no lives.
 - **Single player and servers:** the mod runs on both sides. Install it on the clients and on the server.
 - **The death screen:** the mod changes it on the client to show the lives that the server sends.

@@ -1,23 +1,25 @@
 # Spectator
 
-A spectator is like a ghost, but it passes through walls. It uses the game's spectator mode with pass-through turned on. Set `OutOfLives = Spectator`.
+A spectator is like a ghost, but passes through walls.
 
 ![The spectator flying through walls](images/W7.gif)
 
-## Behavior
+## What you can do
 
-The player can only watch. Other players never see a spectator, so `Ghost.Visible` does not apply: there is no wisp and no echo. Every second the server turns pass-through on again, in case the client turns it off. The rules for place and time are the same as for a ghost, including the barrier and the timer.
+- Fly through walls and watch everything.
 
-- Players cannot see who is waiting. `/rebirth ghosts` lists the waiting players. See [Commands and Permissions](Commands-and-Permissions).
-- Rituals work as for any other form. See [Rituals](Rituals).
-- The migration of a 0.6.x config with `GhostNoClip: true` sets `Spectator`.
+## What you cannot do
 
-<!-- settings: OutOfLives -->
-| Key | Values | Default | Presets that change it |
-|---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
-<!-- /settings -->
+- Touch anything.
+- Leave your place.
+- Perform a ritual.
 
-## See also
+Other players cannot see you. They also cannot see that you are waiting. Anyone can run `/rebirth ghosts` to see who is waiting.
 
-[Ghost](Ghost) | [Place and Exile](Place-and-Exile) | [Afterlife Forms](Afterlife-Forms)
+## When you come back
+
+See [Coming back](Coming-Back). Friends can bring you back sooner with a [ritual](Rituals).
+
+## For admins
+
+Settings: [Settings Guide](Settings-Guide#forms).
