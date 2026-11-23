@@ -1,0 +1,1 @@
+[Mod DB page](https://mods.vintagestory.at/show/mod/73648) | [GitHub issues](https://github.com/Mrucznik/vs-temporal-rebirth/issues) | [Releases](https://github.com/Mrucznik/vs-temporal-rebirth/releases)
