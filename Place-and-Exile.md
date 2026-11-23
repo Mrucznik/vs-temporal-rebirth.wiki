@@ -1,27 +1,31 @@
 # Place and Exile
 
-Where a player out of lives stays, and how far they may go. `Place.*` applies to the forms Ghost, Spectator, Zombie and Player; a Ban has no place.
+The place is the area where a player out of lives must stay. `Place.*` applies to the forms Ghost, Spectator, Zombie and Player. A banned player has no place.
 
-![The exile: the edge, the leash, the timer](images/M4.gif)
+![The exile: the edge, the barrier, the timer](images/M4.gif)
 
-## How it works
+## Behavior
 
-`Place.At` chooses the **start place**, where the player is put when they lose the last life:
+`Place.At` selects the **start place**. The mod puts the player there when the player loses the last life:
 
 | Value | Start place |
 |---|---|
-| `Body` | where they died. Ghosts are lifted out of blocks; walking forms are put on safe ground nearby. If there is none (sea, a lake of lava) they go to their spawn point instead. |
-| `Spawn` | their usual spawn point |
-| `Fixed` | the place marked with `/rebirth point set start`, one for everyone. Without a marked place the log says so and the player stays where they died. |
-| `Zone` | an area made of land claims, see below |
+| `Body` | The place of death. The mod lifts a ghost out of blocks. The mod puts a walking player on safe ground nearby. If there is none (sea, lava), the player goes to the spawn point. |
+| `Spawn` | The spawn point of the player. |
+| `Fixed` | The place that an admin marks with `/rebirth point set start`. It is the same for all players. If no place is marked, the server log shows a message and the player stays where the player died. |
+| `Zone` | An area made of land claims. See below. |
 
-`Place.Radius` limits how far from the start place a player may go (blocks, sphere around it). `0` means no limit. It does not apply to `Zone`.
+`Place.Radius` sets how far from the start place the player can go. The area is a sphere around the start place. The unit is blocks. `0` means no limit. `Place.Radius` does not apply to `Zone`.
 
-### The leash
+### The barrier
 
-![The leash](images/T3.gif)
+![The barrier](images/T3.gif)
 
-The player's own client stops them at the edge: the wall is almost invisible from afar, shows only up close, and glows where it is hit. The server only checks every second and pulls back someone who is more than 8 blocks outside (for example after an admin teleport or lag). In a sphere, a walker returns to the last position inside, and a ghost lands on the edge where it was heading (from very far away, in the middle). In a zone, a player with no known position inside, for example after a restart, travels back to the zone. `Messages.TooFar` tells the player why, at most every 15 seconds.
+The barrier is the boundary of the place. The player's own client stops the player at the barrier. From far away the barrier is almost invisible. It becomes visible when the player is close, and it glows where the player touches it. The server checks every second. It moves back a player who is more than 8 blocks outside the barrier (for example after an admin teleport or lag).
+
+- In a sphere, a walking player returns to the last position inside. A ghost lands on the barrier at the point where it was heading. From a very large distance, it lands at the center.
+- In a zone, a player with no known position inside (for example after a restart) is moved back to the zone.
+- `Messages.TooFar` tells the player the reason. The message appears at most every 15 seconds.
 
 <!-- settings: Place.At, Place.Radius -->
 | Key | Values | Default | Presets that change it |
@@ -34,33 +38,37 @@ The player's own client stops them at the edge: the wall is almost invisible fro
 
 ## Marked places
 
-`/rebirth point set <start|return|ritual>` marks where you stand (a player must run it); `/rebirth point clear <name>` removes it; `/rebirth point show` lists all three.
+An admin marks places with these commands:
 
-| Point | Used by |
+- `/rebirth point set <start|return|ritual>` marks the place where you stand. A player must run it. The console cannot.
+- `/rebirth point clear <name>` removes a marked place.
+- `/rebirth point show` lists all three marked places.
+
+| Marked place | Used by |
 |---|---|
-| `start` | `Place.At = Fixed`, and as the preferred start inside a `Zone` |
+| `start` | `Place.At = Fixed`. In a `Zone`, it is the preferred start place. |
 | `return` | `Return.At = Fixed` |
 | `ritual` | `Ritual.Where = FixedPlace` |
 
-Setting and clearing need the `Admin.AllowPoints` switch and the `temporalrebirth.points` privilege ([Commands and Permissions](Commands-and-Permissions)). The coordinates are shown as players see them in game. After a setting that needs a point that is not marked, the answer to `/rebirth preset`, `config` or `import` reminds you.
+Setting and clearing need the `Admin.AllowPoints` switch and the `temporalrebirth.points` privilege. See [Commands and Permissions](Commands-and-Permissions). The commands show coordinates as players see them in game. If a setting needs a marked place that does not exist, the answer to `/rebirth preset`, `config` or `import` says so.
 
 ## Zones from land claims
 
 ![A zone made of claims](images/W13.gif)
 
-With `Place.At = Zone` the area is every land claim shared with the player group `Place.Group` (default `afterlife`). Claims only give the shape. Others may enter and keep their normal claim rights; players out of lives stay inside and get the rights of `Place.Access`.
+With `Place.At = Zone`, the zone is the sum of all land claims that are shared with the player group `Place.Group` (default `afterlife`). The claims define only the shape. Other players can enter the zone and keep their normal claim rights. Players who are out of lives must stay in the zone. They get the rights that `Place.Access` sets:
 
-| `Place.Access` | Player in the zone may |
+| `Place.Access` | The player in the zone can |
 |---|---|
-| `Traverse` | only be there |
+| `Traverse` | stay in the zone only |
 | `Use` | use doors, chests and other blocks, but not build |
 | `All` (default) | build and break |
 
-Zombie limits still apply on top ([Zombie](Zombie)). Ghosts and spectators touch nothing anyway. `Place.Access` is for Zombie and Player.
+The [zombie](Zombie) limits also apply. Ghosts and spectators cannot touch anything. `Place.Access` applies to Zombie and Player.
 
 ![A zone of claims, the player held inside](images/T4.gif)
 
-Creating a zone (the configurator writes these commands for your group name; stand in opposite corners for `start` and `end`):
+To create a zone, run these commands. The configurator writes them for your group name. Stand in opposite corners for `start` and `end`:
 
 ```
 /group create afterlife
@@ -75,9 +83,9 @@ Creating a zone (the configurator writes these commands for your group name; sta
 
 Notes:
 
-- The player starts at the marked `start` place if it lies inside the zone, else where they died if that is inside, else at the nearest spot of the zone. Mark a `start` inside the zone.
-- **No claims shared with the group means nobody is held**, and the server log says so. The configurator and the command answers warn about it.
-- Zones are boxes. The client stops players smoothly at the edge, but no walls are drawn for zones yet.
+- The player starts at the marked `start` place if it is inside the zone. If it is not, the player starts at the place of death if that is inside the zone. Otherwise the player starts at the nearest point of the zone. Mark a `start` place inside the zone.
+- **If no claim is shared with the group, the mod holds nobody.** The server log shows a message. The configurator and the command answers show a warning.
+- A zone is a box. The client stops players smoothly at its edge. The client does not draw a barrier for zones yet.
 - The server role limits the size of a claim.
 
 <!-- settings: Place.Group, Place.Access -->
@@ -89,17 +97,17 @@ Notes:
 
 ## Exile
 
-"Exile" is a way of using these settings: the player lives on in a distant place for a while. The `Exile` preset is `OutOfLives = Player`, `Place.At = Fixed`, `Place.Radius = 128`, 24 hours, `Return.DieAtEnd`. Its radius of 128 blocks is a loose fence around the marked place: the exile cannot simply walk away. Change the radius, or use a zone, for a different fence. See [Player](Player) and [Time and Return](Time-and-Return).
+"Exile" is a use of these settings. The player stays at a distant place for a time. The `Exile` preset sets `OutOfLives = Player`, `Place.At = Fixed`, `Place.Radius = 128`, `Time.Duration = 24h` and `Return.DieAtEnd = true`. The player must stay within 128 blocks of the marked place. To change the fence, change `Place.Radius` or use a zone. See [Player](Player) and [Time and Return](Time-and-Return).
 
-Dying in exile does not free the player:
+A death in exile does not free the player:
 
-![Dying in exile](images/W9.gif)
+![A death in exile](images/W9.gif)
 
 ## Edge cases
 
-- Within 60 seconds after rising, a second death with `Place.At = Body` moves a walking player to their spawn point, because their place is deadly.
-- A change of settings does not move players already out of lives: their place and radius were frozen at their death.
-- Land claims changed while someone is in the zone and they end up outside it: they are brought to the nearest spot of the zone. If no claim is left, nobody is held.
+- If a walking player dies a second time within 60 seconds after rising and `Place.At = Body`, the mod moves the player to the spawn point. The place is dangerous.
+- A change of settings does not move players who are already out of lives. The mod froze their place and radius at their death.
+- An admin can change the land claims so that a player is outside the zone. The mod then moves the player to the nearest point of the zone. If no claim is left, the mod holds nobody.
 
 ## See also
 

@@ -1,16 +1,16 @@
 # Messages and Translations
 
-The mod talks to players in their own language. Admins can replace any text.
+The mod shows its texts in the language of the player. An admin can replace each text.
 
 ## Languages
 
-The shipped languages are **English** (`en`), **Polish** (`pl`), **German** (`de`) and **Russian** (`ru`). A player sees the mod's text in the language of their game client, and English if the language is not shipped. The config file's comments follow the **server's** language, with the same fallback. (The German and Russian texts were not proofread by native speakers.)
+The mod includes **English** (`en`), **Polish** (`pl`), **German** (`de`) and **Russian** (`ru`). A player sees the texts in the language of the game client. If the mod does not include that language, the player sees English. The comments in the config file use the language of the **server**, with the same fallback. Native speakers did not proofread the German and Russian texts.
 
 ## Your own texts: `Messages.*`
 
-Each `Messages.*` key replaces the mod's text for **everyone**, whatever their language. An empty text (the default) means "use the mod's own". In game, `/rebirth config Messages.Ghost ""` clears one.
+Each `Messages.*` key replaces the text of the mod for **all players**, in every language. An empty text (the default) means that the mod uses its own text. In game, `/rebirth config Messages.Ghost ""` clears one text.
 
-Placeholders are written in braces and are checked when you save: a mistyped `{placeholder}` is refused, and a text can be at most 300 characters. Placeholders that a key does not list are not accepted.
+A placeholder is a name in braces, for example `{time}`. The mod checks placeholders when you save a text. It refuses a text with a misspelled placeholder, and a text with a placeholder that the key does not list. A text can have at most 300 characters.
 
 ### Keys
 
@@ -40,21 +40,32 @@ Placeholders are written in braces and are checked when you save: a mistyped `{p
 | `Messages.AnnounceReturned` | `{player}` | {player} has returned from beyond. |
 <!-- /messages -->
 
-Messages are grouped in the configurator as: losing all lives (`Ban`, `Ghost`, `Spectator`, `Zombie`, `Player`, `ReturnAt`, `NoReturn`, `TooFar`, `Timer`), return (`Returned`, `RevivedRitual`, `RevivedAdmin`), ritual (`RitualDone`, `RitualNobody`, `RitualChoose`, `RitualCooldown`), lives (`GearLives`, `LivesFull`) and announcements to everyone (`AnnounceOut`, `AnnounceRitual`, `AnnounceReturned`).
+The configurator groups the messages:
 
-Tips:
+- Loss of all lives: `Ban`, `Ghost`, `Spectator`, `Zombie`, `Player`, `ReturnAt`, `NoReturn`, `TooFar`, `Timer`.
+- Return: `Returned`, `RevivedRitual`, `RevivedAdmin`.
+- Ritual: `RitualDone`, `RitualNobody`, `RitualChoose`, `RitualCooldown`.
+- Lives: `GearLives`, `LivesFull`.
+- Announcements to everyone: `AnnounceOut`, `AnnounceRitual`, `AnnounceReturned`.
 
-- `Messages.Ban` should contain `{time}`, or the player will not know when they can come back. With `Time.Duration = forever` `{time}` becomes `-`.
-- `Messages.Timer` is the text of the on-screen timer, `{time}` is the countdown.
-- Announcements go to every player online; the others go to the player concerned (the ritual caster, the revived player...).
+Notes:
 
-## Contributing a translation
+- `Messages.Ban` must contain `{time}`. Without it the player does not see when the ban ends. With `Time.Duration = forever`, `{time}` becomes `-`.
+- `Messages.Timer` is the text of the timer on the screen. `{time}` is the countdown.
+- An announcement goes to all online players. Other messages go only to the players that they concern (the caster, the revived player).
 
-The texts live in the mod repository, in `assets/temporalrebirth/lang/<code>.json` (the in-game texts, with positional arguments `{0}`, `{1}`...) and in `docs/configurator/i18n/<code>.js` (the web configurator and the comments written into the config file).
+## Add a translation
 
-1. Copy `en.json` to `<code>.json` (for example `fr.json`) and translate the values. Keep the keys and the `{0}`, `{1}` placeholders and their order.
-2. For the configurator, copy `docs/configurator/i18n/en.js` and translate it the same way.
-3. Regenerate the config comments with `node test/configurator/i18n.mjs --write` (it also tells you what is missing).
+The texts are in the mod repository:
+
+- `assets/temporalrebirth/lang/<code>.json` has the texts in game. It uses the positional placeholders `{0}`, `{1}`.
+- `docs/configurator/i18n/<code>.js` has the texts of the web configurator and the comments in the config file.
+
+Steps:
+
+1. Copy `en.json` to `<code>.json` (for example `fr.json`). Translate the values. Keep the keys, the placeholders `{0}`, `{1}` and their order.
+2. Copy `docs/configurator/i18n/en.js` and translate it in the same way.
+3. Run `node test/configurator/i18n.mjs --write`. It regenerates the config comments and lists the missing texts.
 4. Open a pull request, or an issue with the file attached, in the [GitHub repository](https://github.com/Mrucznik/vs-temporal-rebirth).
 
 ## See also

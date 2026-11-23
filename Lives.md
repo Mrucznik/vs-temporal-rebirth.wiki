@@ -1,27 +1,32 @@
 # Lives
 
-Everyone starts with the world's `playerlives`. The mod adds lives earned from temporal gears and subtracts what you lose, and decides what the last loss means.
+Every player starts with the world's `playerlives`. The mod adds lives that players earn from temporal gears. The mod subtracts the lives that players lose. It also defines what the loss of the last life means.
 
 ![The lives limit from gears](images/W1.gif)
 
-## How it works
+## How lives are counted
 
-**Lives left = the world's `playerlives` + lives earned from gears or granted by an admin - deaths counted since the lives epoch began.** Check yours with `/rebirth lives`. If the world has unlimited lives the answer is "This world has unlimited lives" and the mod does nothing.
+**Lives left = the world's `playerlives` + lives from gears or from an admin - deaths since the lives epoch began.** Run `/rebirth lives` to see your lives left. If the world has unlimited lives, the answer is "This world has unlimited lives" and the mod does nothing.
 
-A *lives epoch* starts when a world goes from unlimited to limited lives (this includes the first start with the mod on a limited world). Deaths from before are not counted, so an old world does not start everyone at zero.
+A *lives epoch* starts when a world changes from unlimited to limited lives. The first start of the mod in a world with limited lives also starts an epoch. The mod does not count deaths from before the epoch. Players in an old world therefore do not start with zero lives.
 
 ### Earning lives from gears
 
-Hold right mouse button with a temporal gear on a block for 3.5 seconds. This is the game's own "set respawn point" action: the gear is used up as usual, your spawn point moves there, and the mod adds lives:
+Hold the right mouse button on a block with a temporal gear for 3.5 seconds. This is the game's "set respawn point" action. The game uses up the gear and moves your spawn point to the block. The mod also adds lives:
 
 | Setting | Meaning |
 |---|---|
-| `Lives.PerGear` | Lives per gear. `-1` takes the world's `temporalGearRespawnUses`. `0` gives nothing. |
-| `Lives.Max` | No more gears give lives to someone who already has this many. `-1` = no limit. With a limit, a gear gives only what fits (`Lives.Max` minus lives left) and you are told when you are full. |
+| `Lives.PerGear` | Lives per gear. `-1` uses the world's `temporalGearRespawnUses`. `0` gives no lives. |
+| `Lives.Max` | A player who has this many lives gets no more lives from gears. `-1` = no limit. With a limit, a gear gives only the lives that fit (`Lives.Max` minus lives left). The player gets a message when the limit is reached. |
 
-Gears give nothing in these cases: the player is out of lives; the block is a static translocator (the game repairs it instead); the world's `temporalGearRespawnUses` is 0; the gear was used as a [ritual](Rituals).
+A gear gives no lives in these cases:
 
-`Lives.Max` limits **gears only**. Admin `setlives` and `Return.Lives` can give more.
+- The player is out of lives.
+- The block is a static translocator (the game repairs it).
+- The world's `temporalGearRespawnUses` is 0.
+- The player used the gear for a [ritual](Rituals).
+
+`Lives.Max` limits **gears only**. Admin `setlives` and `Return.Lives` can give more lives.
 
 ### What costs a life: `Lives.Count`
 
@@ -30,14 +35,14 @@ Gears give nothing in these cases: the player is out of lives; the block is a st
 | Value | Meaning |
 |---|---|
 | `Deaths` | Every death takes one life. |
-| `Downs` | Needs the [Downed](Compatibility#downed) mod. Being downed takes a life. 3 lives = 3 downs, and the next fatal hit is the last. A death after a down costs nothing more (the player respawns). A death without a down also costs a life. |
-| `DownsFinalDeath` | Needs Downed. Being downed takes a life, but an actual death takes **all** remaining lives. |
+| `Downs` | Needs the [Downed](Compatibility#downed) mod. Being downed takes one life. With 3 lives, 3 downs are possible, and the next fatal hit is the last. A death after a down costs no life, and the player respawns. A death without a down costs one life. |
+| `DownsFinalDeath` | Needs Downed. Being downed takes one life. A death takes **all** remaining lives. |
 
 ![Bleeding out: Downs and DownsFinalDeath](images/W3.gif)
 
-Without the Downed mod both `Downs` modes fall back to `Deaths`, the server log warns, and `/rebirth preset`, `/rebirth config` and `/rebirth import` remind you. Changing `Lives.Count` keeps everyone's lives. Being downed while already out of lives costs nothing.
+Without the Downed mod, both `Downs` values work as `Deaths`. The server log shows a warning. The answers to `/rebirth preset`, `/rebirth config` and `/rebirth import` also show a reminder. A change of `Lives.Count` does not change the lives of any player. Being downed while out of lives costs nothing.
 
-With `Downs` and no lives left, the next down or fatal hit is the last one: the player loses the last life immediately.
+With `Downs`, a player who has no lives left but is alive loses the last life at the next down or fatal hit.
 
 <!-- settings: Lives.Count, Lives.PerGear, Lives.Max -->
 | Key | Values | Default | Presets that change it |
@@ -51,20 +56,20 @@ With `Downs` and no lives left, the next down or fatal hit is the last one: the 
 
 ![Lives on the death screen, and a gear giving a life](images/M3.gif)
 
-The death screen shows the number of lives the server synced (earned lives included), not the game's own count, and rebuilds itself if an admin changes your lives while it is open. With `Downs` the respawn button stays available at 0 lives when the death was not the last one.
+The death screen shows the number of lives that the server sent, including the lives from gears. It does not show the game's own count. The screen rebuilds itself if an admin changes your lives while it is open. With `Downs`, the respawn button stays available at 0 lives when the death was not the last one.
 
-## Interaction with the world's `playerlives`
+## The world's `playerlives`
 
-- `playerlives` is the **starting** number and the base of the formula above. Set it with `/worldconfig playerlives <n>` and restart.
-- A negative value means unlimited: the mod stands aside completely (gears do not give lives, nobody becomes a ghost).
+- `playerlives` is the **starting** number of lives. It is the base of the formula above. Set it with `/worldconfig playerlives <n>` and restart the server.
+- A negative value means unlimited lives. The mod then does nothing: gears give no lives, and no player becomes a ghost.
 - `Return.Lives = -1` returns a player with `playerlives` lives (at least 1).
-- `/rebirth setlives <player> <0-1000>` sets lives left exactly. See [Commands and Permissions](Commands-and-Permissions).
+- `/rebirth setlives <player> <0-1000>` sets the lives left. See [Commands and Permissions](Commands-and-Permissions).
 
 ## Edge cases
 
-- A player at 0 lives who is still alive is allowed: the next death is the last. `/rebirth setlives <player> 0` creates this state; to take the last life at once, then kill the player (`/entity cmd <player> kill`).
-- `/rebirth setlives` with more than 0 on a player who is out of lives brings them back (to `Return.At`) with that many lives. On a player who has just died the last death (not yet turned into anything) it turns the death into an ordinary one.
-- Lives are stored per player and survive logouts, restarts and preset changes (presets never touch the Lives section).
+- A living player with 0 lives is possible. The next death is the last. `/rebirth setlives <player> 0` creates this state. To take the last life at once, run `/rebirth setlives <player> 0` and then `/entity cmd <player> kill`.
+- `/rebirth setlives` with a value above 0 revives a player who is out of lives. The player returns to `Return.At` with that number of lives. If the player has just died the last death and the mod has not yet given the player a form, the command makes the death an ordinary death.
+- The server saves lives per player. Lives stay after a logout, a restart or a change of preset. Presets never change the Lives settings.
 
 ## See also
 

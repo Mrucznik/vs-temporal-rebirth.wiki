@@ -1,28 +1,28 @@
 # Rituals
 
-A living player offers a temporal gear to bring back someone who is out of lives, before their time is up.
+A ritual is an action of a living player with a temporal gear. It ends the penalty of another player early.
 
-![The last death, and the way back: a ritual at a rift](images/M1.gif)
+![The last death, and the return: a ritual at a rift](images/M1.gif)
 
-## How to perform one
+## How to perform a ritual
 
-1. Stand where the ritual works (set by `Ritual.Where`).
-2. Hold a temporal gear and **hold the right mouse button on a block for 3.5 seconds**. This is the same action as the game's "set respawn point" with a gear. At a ritual site the mod performs the ritual **instead** of setting the spawn point.
-3. The gear is used up, the player is called back, and everyone is told (`Messages.AnnounceRitual`).
+1. Go to a place where the ritual works. `Ritual.Where` sets the places.
+2. Hold a temporal gear. Hold the right mouse button on a block for **3.5 seconds**. This is the game's "set respawn point" action with a gear. At a ritual place the mod performs the ritual **instead** of setting the spawn point.
+3. The mod uses up the gear and returns the player. Everyone receives `Messages.AnnounceRitual`.
 
-Who may perform one: a living player, in survival or creative mode, who is not out of lives and not downed. A ghost, spectator, zombie or exiled player cannot, and a gear in their hand does nothing.
+The caster must be a living player in survival or creative mode. The caster must not be out of lives and must not be downed. A ghost, a spectator, a zombie and a player in exile cannot perform a ritual. A gear in their hand does nothing.
 
-If the ritual fails (nobody waits, you must choose, a cooldown), **the gear is kept**, and the spawn point is not changed either.
+If the ritual fails (nobody is waiting, you must choose a player, or a cooldown is active), **the mod keeps the gear**. It does not change the spawn point.
 
-## Where it works: `Ritual.Where`
+## Where a ritual works: `Ritual.Where`
 
-| Value | Where you stand | Who is revived |
+| Value | Where the caster stands | Who returns |
 |---|---|---|
-| `Disabled` | rituals are off | nobody |
-| `Rift` | within `Ritual.Range` blocks of an active temporal rift (rifts must be enabled in the world, they are by default) | the waiting player: automatically if only one waits, else you choose |
-| `NearPlayer` | within `Ritual.Range` blocks of the player (who must be online) | the nearest one. With nobody in range a gear works as usual. |
-| `FixedPlace` | within `Ritual.Range` blocks of the place marked with `/rebirth point set ritual` | as `Rift` |
-| `Anywhere` | anywhere, but first `/rebirth target <player>` | the chosen player; without a choice a gear works as usual |
+| `Disabled` | Rituals are off. | Nobody. |
+| `Rift` | Within `Ritual.Range` blocks of an active temporal rift. Rifts must be on in the world. They are on by default. | The waiting player. If only one player waits, the choice is automatic. Otherwise the caster chooses. |
+| `NearPlayer` | Within `Ritual.Range` blocks of the player. The player must be online. | The nearest player. If nobody is in range, the gear works as usual. |
+| `FixedPlace` | Within `Ritual.Range` blocks of the place that `/rebirth point set ritual` marked. | Same as `Rift`. |
+| `Anywhere` | Anywhere. First run `/rebirth target <player>`. | The chosen player. Without a choice, the gear works as usual. |
 
 ![At a rift](images/W15.gif)
 
@@ -32,17 +32,25 @@ If the ritual fails (nobody waits, you must choose, a cooldown), **the gear is k
 
 ### Choosing the player
 
-`/rebirth ghosts` lists those who wait. When more than one is available, the ritual refuses with `Messages.RitualChoose` and asks you to run `/rebirth target <player>` and offer the gear again. The choice is forgotten after the ritual, when the player's penalty ends, and at a server restart. With `Anywhere` you always have to choose.
+`/rebirth ghosts` lists the waiting players. If more than one player is available, the ritual fails with `Messages.RitualChoose`. Run `/rebirth target <player>` and use the gear again. The mod forgets the choice after the ritual, after the penalty of the player ends, and after a server restart. With `Anywhere` you must always choose.
 
-Candidates are: players who are out of lives and **online** (Ghost, Spectator, Zombie, Player forms), and **banned** players even when offline, if `Ritual.CanLiftBan` is on. See [Ban](Ban).
+These players can be chosen:
+
+- Players who are out of lives and **online** (forms Ghost, Spectator, Zombie, Player).
+- **Banned** players, also when they are offline, if `Ritual.CanLiftBan` is on. See [Ban](Ban).
 
 ## After the ritual
 
-- `Ritual.ReviveAt` says where the revived player appears: `Caster` (two blocks from you, towards the block you used the gear on, on free ground; never inside you), `InPlace` (where they are, at the nearest safe spot on the ground, with no teleport), `Body` (where they died), `Spawn` (their spawn point). For a banned or offline player it happens at their next login.
-- `Ritual.CooldownHours` is the break before **the same person** can be revived by a ritual again (`0` = none). If you try too early you are told when (`Messages.RitualCooldown`).
-- The returned player has `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent` as for any return ([Time and Return](Time-and-Return)).
+- `Ritual.ReviveAt` sets where the revived player appears:
+  - `Caster`: two blocks from the caster, in the direction of the block that the caster used the gear on. The place is on free ground and never inside the caster.
+  - `InPlace`: where the player is now, at the nearest safe point on the ground. There is no teleport.
+  - `Body`: the place of death.
+  - `Spawn`: the spawn point of the player.
+  - For a banned or offline player, this happens at the next login.
+- `Ritual.CooldownHours` is the break before a ritual can revive **the same player** again. `0` means no break. If the caster tries too early, `Messages.RitualCooldown` shows when the caster can try again.
+- The revived player gets `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent`, as for every return. See [Time and Return](Time-and-Return).
 
-Warning: `Caster` works as a teleport to a friend, so a friend who is out of lives can be brought to you from anywhere. It is the default. Use `InPlace`, `Body` or `Spawn` and a cooldown if that is unwanted.
+Warning: `Caster` works as a teleport to a friend. A friend who is out of lives can be brought to the caster from any place. `Caster` is the default. To prevent this, use `InPlace`, `Body` or `Spawn`, and set a cooldown.
 
 <!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan -->
 | Key | Values | Default | Presets that change it |
@@ -54,14 +62,14 @@ Warning: `Caster` works as a teleport to a friend, so a friend who is out of liv
 | `Ritual.CanLiftBan` | `true`, `false` | `true` | — |
 <!-- /settings -->
 
-Ritual settings are read live: a change applies to rituals at once, unlike form, place, time and return, which are frozen at death.
+The mod reads ritual settings at the time of use. A change applies to rituals at once. Form, place, time and return settings are frozen at death.
 
 ## Edge cases
 
-- Under `Rift` only rifts that are currently active count; a rift that has faded away is not a ritual site. At a site with nobody to revive you get `Messages.RitualNobody` and keep the gear.
-- With `Anywhere` and no valid target, the gear does the vanilla thing (sets the spawn point and gives lives).
-- A downed player cannot perform a ritual ([Compatibility](Compatibility#downed)).
-- Messages: `Messages.RitualDone` (to you), `Messages.RitualNobody`, `Messages.RitualChoose`, `Messages.RitualCooldown`, `Messages.RevivedRitual` (to the revived player).
+- With `Rift`, only active rifts count. A rift that has disappeared is not a ritual place. If nobody waits at a ritual place, the caster gets `Messages.RitualNobody` and keeps the gear.
+- With `Anywhere` and no valid target, the gear does the vanilla action: it sets the spawn point and gives lives.
+- A downed player cannot perform a ritual. See [Compatibility](Compatibility#downed).
+- Related messages: `Messages.RitualDone` (to the caster), `Messages.RitualNobody`, `Messages.RitualChoose`, `Messages.RitualCooldown`, `Messages.RevivedRitual` (to the revived player).
 
 ## See also
 

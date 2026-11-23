@@ -1,18 +1,16 @@
 # Spectator
 
-Like a ghost, but it passes through walls (the game's own spectator mode with pass-through on). `OutOfLives = Spectator`.
+A spectator is like a ghost, but it passes through walls. It uses the game's spectator mode with pass-through turned on. Set `OutOfLives = Spectator`.
 
 ![The spectator flying through walls](images/W7.gif)
 
-## How it works
+## Behavior
 
-The player can only watch. Unlike a ghost, a spectator is never drawn for other players (`Ghost.Visible` does not apply), so no wisp and no echo. The server turns pass-through back on every second in case the client toggles it. The same place and time rules as for a ghost apply, including the leash and the timer.
+The player can only watch. Other players never see a spectator, so `Ghost.Visible` does not apply: there is no wisp and no echo. Every second the server turns pass-through on again, in case the client turns it off. The rules for place and time are the same as for a ghost, including the barrier and the timer.
 
-Notes:
-
-- A spectator is invisible, so players cannot know who is waiting. `/rebirth ghosts` still lists them ([Commands and Permissions](Commands-and-Permissions)).
-- Rituals work as for any other form, see [Rituals](Rituals).
-- 0.6.x configs with `GhostNoClip: true` migrate to `Spectator`.
+- Players cannot see who is waiting. `/rebirth ghosts` lists the waiting players. See [Commands and Permissions](Commands-and-Permissions).
+- Rituals work as for any other form. See [Rituals](Rituals).
+- The migration of a 0.6.x config with `GhostNoClip: true` sets `Spectator`.
 
 <!-- settings: OutOfLives -->
 | Key | Values | Default | Presets that change it |

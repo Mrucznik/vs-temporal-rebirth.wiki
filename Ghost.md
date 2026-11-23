@@ -1,30 +1,30 @@
 # Ghost
 
-A ghost flies and watches but touches nothing, and cannot pass through walls. It is the default form (`OutOfLives = Ghost`, presets `Classic` and `Rescue`).
+A ghost flies and watches. It cannot touch anything and cannot pass through walls. It is the default form (`OutOfLives = Ghost`, presets `Classic` and `Rescue`).
 
-![A ghost, seen from inside: flight, a wall, the leash](images/W6.gif)
+![A ghost, seen from inside: flight, a wall, the barrier](images/W6.gif)
 
-## How it works
+## Behavior
 
-A ghost is a player in the game's spectator mode with pass-through turned off. It can fly freely and look at everything, but it cannot interact with blocks, items or creatures, and walls stop it. It stays within the limits of its [place](Place-and-Exile): by default 24 blocks around where it died. At the edge the player's own client stops them, and they see `Messages.TooFar`. If a ghost died inside blocks (sand, suffocation), it is lifted to the first free spot above.
+A ghost is a player in the game's spectator mode with pass-through turned off. The ghost flies and sees everything. The ghost cannot interact with blocks, items or creatures. Walls stop the ghost. The ghost must stay within its [place](Place-and-Exile). By default the place is a sphere of 24 blocks around the point of death. At the barrier the player's client stops the player, and the player sees `Messages.TooFar`. If a ghost dies inside blocks (sand, suffocation), the mod moves it up to the first free position.
 
 ### Who sees it: `Ghost.Visible`
 
 | Value | What other players see |
 |---|---|
 | `Nobody` | nothing |
-| `Wisp` | a floating ball of light with sparks, up to 96 blocks away. Nobody can tell who it is. |
-| `WispAndEcho` (default) | the wisp, and for a player **holding a temporal gear in either hand** also the echo: a rippling silhouette that bends the world behind it, with the ghost's name (silhouette within 48 blocks, name within 24). |
+| `Wisp` | a floating ball of light with sparks, up to 96 blocks away. Players cannot tell whose ghost it is. |
+| `WispAndEcho` (default) | the wisp. A player who **holds a temporal gear in either hand** also sees the echo: a rippling silhouette that bends the world behind it, with the ghost's name. The silhouette is visible within 48 blocks and the name within 24 blocks. |
 
-The wisp, seen by another player:
+A wisp, seen by another player:
 
-![The wisp seen by another player](images/W4.gif)
+![A wisp, seen by another player](images/W4.gif)
 
-Take a gear in hand and the wisp becomes an echo, so you know whom you can bring back:
+When a player takes a gear in hand, the wisp becomes an echo. The player then knows whom to revive:
 
-![From the wisp to the echo](images/W5.gif)
+![The wisp becomes an echo](images/W5.gif)
 
-The look is drawn on each player's own computer. If the echo's shader does not work on a graphics card, only the wisp is shown. Spectators are never drawn.
+Each player's computer draws the wisp and the echo. If the echo shader does not work on a graphics card, the player sees only the wisp. Nobody sees a spectator.
 
 <!-- settings: OutOfLives, Ghost.Visible -->
 | Key | Values | Default | Presets that change it |
@@ -33,14 +33,14 @@ The look is drawn on each player's own computer. If the echo's shader does not w
 | `Ghost.Visible` | `Nobody`, `Wisp`, `WispAndEcho` | `WispAndEcho` | — |
 <!-- /settings -->
 
-Other settings that matter to a ghost: `Place.At`, `Place.Radius`, `Time.Duration`, `Time.ShowTimer` ([Place and Exile](Place-and-Exile), [Time and Return](Time-and-Return)).
+These settings also affect a ghost: `Place.At`, `Place.Radius`, `Time.Duration`, `Time.ShowTimer`. See [Place and Exile](Place-and-Exile) and [Time and Return](Time-and-Return).
 
 ## Edge cases
 
-- A ghost **cannot perform a ritual** and a gear in its hand does nothing: it would be a way out.
-- Old 0.6.x configs migrate to `Ghost.Visible = Nobody` so an update does not change what players see.
-- A ghost that dies (for example from a command) costs nothing and is a ghost again.
-- A relog keeps the ghost where it was, as long as it is inside its limit.
+- A ghost **cannot perform a ritual**. A gear in its hand does nothing. A ritual would end its own penalty.
+- The migration of a 0.6.x config sets `Ghost.Visible = Nobody`. The update then does not change what players see.
+- A ghost that dies (for example by a command) loses no life and is a ghost again.
+- After a relog the ghost stays at its position, if the position is inside the barrier.
 
 ## See also
 

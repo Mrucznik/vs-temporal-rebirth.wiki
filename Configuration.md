@@ -1,23 +1,26 @@
 # Configuration
 
-All settings live in one file, `ModConfig/temporalrebirth.json` in the server's data folder. You can edit it by hand, change settings in game with [commands](Commands-and-Permissions), or build one in the web configurator.
+The mod keeps all settings in one file: `ModConfig/temporalrebirth.json` in the data folder of the server. You can edit the file, change settings in game with [commands](Commands-and-Permissions), or create a file in the web configurator.
 
 ## The file
 
-- **Format:** JSON with `//` comments. Keys are grouped (`"Lives": { "Count": ... }` is the key `Lives.Count`). Enum values are not case-sensitive.
-- **Comments in the server language.** When the mod writes the file, it puts a comment above every setting in the server's language (English, Polish, German or Russian; English for any other).
-- **`ConfigVersion`** is the format version. A file made for a newer version of the mod is read as far as possible, with a warning.
-- **`ApplyPreset`** is empty by default. Put a preset name in it and restart: the mod applies the preset and clears the field. Lives, administration and messages keep what the file says; everything else is replaced by the preset ([Presets](Presets#using-a-preset)).
-- **A missing file** is created with defaults. A file that lacks some settings is completed and rewritten.
-- **`.bak` on every rewrite.** Each time the mod rewrites an existing file (a command, an import, a preset, a migration) the previous version is kept as `temporalrebirth.json.bak`.
-- **A broken file** is never overwritten by the mod on its own. If the JSON cannot be read, the server runs on defaults until you fix it and logs why. If a single setting is invalid or unknown, the others are used, that one keeps its default, the log lists it with the accepted values, and the file is left as it is. (Note: a command that changes a setting writes the file afresh, with the previous file as `.bak`.)
-- **Changes made in the file** need a server restart. Commands and `/rebirth import` apply at once. Either way, a setting applies to deaths from then on.
+- **Format:** JSON with `//` comments. Settings are grouped. `"Lives": { "Count": ... }` is the key `Lives.Count`. Enum values are not case-sensitive.
+- **Comments in the server language:** when the mod writes the file, it writes a comment above every setting. The language is the language of the server (English, Polish, German or Russian; English for any other language).
+- **`ConfigVersion`:** the version of the file format. If the file is for a newer version of the mod, the mod reads what it can and shows a warning.
+- **`ApplyPreset`:** empty by default. Write a preset name in it and restart the server. The mod applies the preset and clears the field. The mod keeps the Lives, Admin and Messages settings from the file. The preset replaces all other settings ([Presets](Presets#using-a-preset)).
+- **Missing file:** the mod creates it with the default values. If a file lacks some settings, the mod adds them and rewrites the file.
+- **`.bak` file:** each time the mod rewrites an existing file (a command, an import, a preset, a migration), it keeps the previous version as `temporalrebirth.json.bak`.
+- **Broken file:** the mod never overwrites a broken file by itself.
+  - If the JSON is not readable, the server uses the defaults and logs the reason. It does so until you fix the file.
+  - If one setting is invalid or unknown, the mod uses the other settings and the default for that one. The log lists the setting with the accepted values. The mod does not change the file.
+  - A command that changes a setting writes the file again. The previous file becomes the `.bak` file.
+- **Changes in the file:** restart the server to apply them. Commands and `/rebirth import` apply at once. In both cases a setting applies to later deaths.
 
 ## Migration from 0.6.x
 
-A flat 0.6.x file (`LivesPerGear`, `ReturnMode`, ...) is recognised and converted when the server starts. The old file is kept as `.bak`.
+The mod converts a flat 0.6.x file (`LivesPerGear`, `ReturnMode`, ...) when the server starts. It keeps the old file as `.bak`.
 
-| 0.6.x | Becomes |
+| 0.6.x | New setting |
 |---|---|
 | `LivesPerGear` | `Lives.PerGear` |
 | `GhostNoClip: true` | `OutOfLives: Spectator` |
@@ -25,30 +28,30 @@ A flat 0.6.x file (`LivesPerGear`, `ReturnMode`, ...) is recognised and converte
 | `ReturnMode` / `ReturnAfterHours` / `NextDayResetHour` | `Time.Duration` (`forever`, `<n>h`, or `next day HH:00`) |
 | `RitualRiftRange` (0 or less = off) | `Ritual.Range`, or `Ritual.Where: Disabled` |
 | `RitualCooldownHours`, `RitualReviveAt` | `Ritual.CooldownHours`, `Ritual.ReviveAt` (`DeathSpot` becomes `Body`) |
-| `ReturnHealthPercent` / `ReturnSatietyPercent` | `Return.HealthPercent` / `Return.SatietyPercent`, when they lowered the game's value (below 100 and below 50) |
+| `ReturnHealthPercent` / `ReturnSatietyPercent` | `Return.HealthPercent` / `Return.SatietyPercent`, if they lowered the value of the game (below 100 and below 50) |
 
-To keep the look of 0.6.x, the converted file sets `Ghost.Visible: Nobody` and `Time.ShowTimer: false`. Players who were out of lives when you updated are kept and bound to the settings in force at the first start of the new version.
+To keep the 0.6.x behavior, the converted file sets `Ghost.Visible: Nobody` and `Time.ShowTimer: false`. Players who are out of lives when you update keep their penalty. It uses the settings that were active at the first start of the new version.
 
 ## The web configurator
 
 ![The web configurator](images/M5.gif)
 
-A static page that builds a file or a command for you: pick a style (preset), adjust the details, see what awaits the player, then copy the result. It is available in English, Polish, German and Russian. It does not talk to your server.
+The configurator is a static web page. It creates a file or a command for you. Pick a style (preset), change the details, read what happens to the player, and copy the result. It has English, Polish, German and Russian. It does not connect to your server.
 
-- **Where:** the page is `docs/configurator/index.html` in the [repository](https://github.com/Mrucznik/vs-temporal-rebirth). At the time of writing it is **not yet published** as a website, so open that file in a browser from a copy of the repository (it needs no server).
-- **Loading what you have:** "Load my settings" accepts a `temporalrebirth.json` (also from 0.6.x, with or without comments), an import command, or a share link.
-- **Getting it onto the server:** download `temporalrebirth.json` into `ModConfig` and restart, **or** paste the `/rebirth import <code>` command in game, no restart needed. It also shows the commands for marking places and for creating a zone from claims, and the commands that give moderators the privileges.
-- **What it does not set:** the world's `playerlives` (a world setting; the page shows `/worldconfig playerlives <n>`) and the `Admin.*` switches (file only).
+- **Address:** [mrucznik.github.io/vs-temporal-rebirth/configurator](https://mrucznik.github.io/vs-temporal-rebirth/configurator/). The source is `docs/configurator/index.html` in the [repository](https://github.com/Mrucznik/vs-temporal-rebirth). It also works from a local copy of the repository without a server.
+- **Loading your settings:** "Load my settings" accepts a `temporalrebirth.json` file (also from 0.6.x, with or without comments), an import command, or a share link.
+- **Applying the result:** download `temporalrebirth.json` into `ModConfig` and restart the server. Or paste the command `/rebirth import <code>` in game. This needs no restart. The configurator also shows the commands that mark places, the commands that create a zone from claims, and the commands that give privileges to moderators.
+- **Not set by the configurator:** the world's `playerlives` (the page shows `/worldconfig playerlives <n>`) and the `Admin.*` switches (file only).
 
 ## `/rebirth import`
 
 ![Import and the change list](images/W18.gif)
 
-`/rebirth import <code>` takes the code the configurator made. The code describes the **complete** settings: the preset plus what differs from it. What is not in it returns to its default (lives and messages too), except the `Admin.*` switches, which are never changed by a code. The answer lists every setting that changed (`Key: old → new`), names the `.bak` file where the previous settings are kept, and lists anything it could not read. If nothing changes it says so. Needs `Admin.AllowEdit` and the privilege `temporalrebirth.edit`.
+`/rebirth import <code>` applies a code from the configurator. The code describes the **complete** settings: the preset and the differences from it. Settings that the code does not contain return to their defaults, also Lives and Messages. The exception is the `Admin.*` switches: a code never changes them. The answer lists each changed setting (`Key: old → new`), names the `.bak` file with the previous settings, and lists everything that the mod could not read. If nothing changes, the answer says so. The command needs `Admin.AllowEdit` and the privilege `temporalrebirth.edit`.
 
 ## Full reference
 
-Generated from the mod's own schema (`docs/configurator/schema.js`), so it matches the version of the mod. Settings marked "File only" can be changed only in the file, not with `/rebirth config`.
+The mod's schema (`docs/configurator/schema.js`) generates this reference. It matches the version of the mod. You can change a setting marked "File only" only in the file, not with `/rebirth config`.
 
 <!-- reference -->
 ### Lives

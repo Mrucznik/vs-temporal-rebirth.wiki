@@ -1,21 +1,21 @@
 # Presets
 
-A preset is a set of values for everything about what happens after the last life: the form, the place, the time, the return and the ritual. Lives, administration and messages are **not** touched by presets.
+A preset is a set of values for all settings of the penalty: the form, the place, the time, the return and the ritual. A preset does not change the Lives, Admin and Messages settings.
 
 ## The six presets
 
-| Preset | In short | What the player becomes | Time | Ritual |
+| Preset | Summary | Form | Time | Ritual |
 |---|---|---|---|---|
-| `Classic` | The default, equal to 0.6.x behaviour | Ghost where they died | until 06:00 the next day | at rifts |
-| `Rescue` | For a team | Ghost where they died | until someone performs a ritual | anywhere (after `/rebirth target`) |
-| `Undead` | Stay in the game | Zombie, no distance limit | until 06:00 the next day | next to the zombie, revives them on the spot |
-| `Exile` | Survive far away | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then dies and returns with all lives | off |
-| `Timeout` | A break | Banned | 24 h | at rifts lifts the ban |
-| `Hardcore` | No mercy | Banned | 7 days | off |
+| `Classic` | The default. Same as 0.6.x. | Ghost at the place of death | until 06:00 the next day | at rifts |
+| `Rescue` | For a team | Ghost at the place of death | until someone performs a ritual | anywhere (after `/rebirth target`) |
+| `Undead` | The player keeps playing, with limits | Zombie, no distance limit | until 06:00 the next day | next to the zombie, revives the zombie on the spot |
+| `Exile` | The player is sent to a set place | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then the player dies and returns with all lives | off |
+| `Timeout` | A short ban | Banned | 24 h | at rifts, lifts the ban |
+| `Hardcore` | A long ban | Banned | 7 days | off |
 
-### Side by side
+### Comparison
 
-Values in **bold** are set by the preset; the others are the defaults.
+Values in **bold** are set by the preset. The other values are the defaults.
 
 <!-- preset-table -->
 | Setting | Classic | Rescue | Undead | Exile | Timeout | Hardcore |
@@ -44,9 +44,9 @@ Values in **bold** are set by the preset; the others are the defaults.
 
 ## Using a preset
 
-- In game: `/rebirth preset` lists presets, `/rebirth preset <name>` applies one. The name is not case-sensitive. Applying one **resets every setting outside Lives, Admin and Messages to its default** and then sets the preset's values, so any earlier tuning of form, place, time, return and ritual is replaced. The new settings apply to deaths from then on; players already out of lives keep what they had at the time of their death.
-- In the config file: set `"ApplyPreset": "Exile"` and restart the server. The mod applies it and clears the field. Same rule: lives, admin and messages stay as in the file.
-- In the [web configurator](Configuration#the-web-configurator): pick a style, adjust the details, then load the result with `/rebirth import` or upload the file.
+- **In game:** `/rebirth preset` lists the presets. `/rebirth preset <name>` applies one. The name is not case-sensitive. The command **resets every setting outside Lives, Admin and Messages to its default**. Then it sets the values of the preset. Earlier changes to form, place, time, return and ritual are lost. The new settings apply to later deaths. Players who are already out of lives keep the settings from their death.
+- **In the config file:** set `"ApplyPreset": "Exile"` and restart the server. The mod applies the preset and clears the field. The same rule applies: the mod keeps the Lives, Admin and Messages settings from the file.
+- **In the [web configurator](Configuration#the-web-configurator):** pick a style, change the details, and load the result with `/rebirth import` or as a file.
 
 ## The four forms
 
@@ -55,12 +55,12 @@ Values in **bold** are set by the preset; the others are the defaults.
 | ![Ghost](images/M2-ghost.gif) **Ghost** (`Classic`, `Rescue`) | ![Zombie](images/M2-zombie.gif) **Zombie** (`Undead`) |
 | ![Exile](images/M2-exile.gif) **Exile** (`Exile`) | ![Ban](images/M2-ban.gif) **Ban** (`Timeout`, `Hardcore`) |
 
-## When to choose which
+## Which preset to use
 
-- **Classic**: the safe default. A death is a long pause, and a gear plus a rift shortens it.
-- **Rescue**: small groups that always have someone around. The ghost waits forever, so nobody is lost for good as long as one friend has a spare gear.
-- **Undead**: players who should keep playing, but weakened: they cannot use items, open chests or build.
-- **Exile**: the penalty is a trip. The player is moved to the marked place, plays normally, and at the end of the 24 hours dies (the items drop by the world's rules) and comes back with all starting lives. The player is held within **128 blocks** of the marked place (`Place.Radius` 128). Raise or lower the radius, or use a zone, to change that.
-- **Timeout** and **Hardcore**: the player cannot join at all. `Timeout` lets friends lift the ban at a rift. `Hardcore` has no ritual: only the time (or an admin) frees them.
+- **Classic:** the safe default. A death is a long pause. A gear and a rift make it shorter.
+- **Rescue:** for small groups where a player is almost always online. The ghost waits until a friend performs a ritual with a spare gear.
+- **Undead:** the player keeps playing but cannot use items, open chests or build.
+- **Exile:** the mod moves the player to the marked place. The player plays normally for 24 hours within 128 blocks of that place (`Place.Radius`). At the end the player dies (the items drop by the world's rules) and returns with all starting lives.
+- **Timeout** and **Hardcore:** the player cannot join. In `Timeout`, a ritual at a rift lifts the ban. In `Hardcore` there is no ritual. Only the time or an admin ends the ban.
 
-See [Afterlife Forms](Afterlife-Forms) for each form in detail.
+See [Afterlife Forms](Afterlife-Forms) for each form.
