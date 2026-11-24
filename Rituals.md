@@ -10,14 +10,15 @@ You can perform a ritual if you are alive, you are not downed, and you are not o
 
 ## How to perform a ritual
 
-1. Go to a place where rituals work. Your server decides where (see below).
-2. Hold a temporal gear.
-3. Hold the right mouse button on a block for 3.5 seconds.
-4. The game uses up the gear. Your friend comes back. All players get a message.
+1. Take a temporal gear in your hand. The hint at the bottom of the screen tells you whether you can perform a ritual here: "Perform the ritual (2 waiting)", or why not (too far, a break, nobody to bring back).
+2. Go to a place where rituals work. Your server decides where (see below).
+3. Hold the right mouse button on a block for 3.5 seconds. You hear a rising sound and see rust-coloured sparks and a progress bar.
+4. If more than one friend is waiting, a window opens. Click the friend you want to bring back.
+5. The game uses up the gear. Your friend comes back. All players get a message.
 
 At a ritual place the ritual replaces the normal action of the gear. The game does not set your spawn point.
 
-If the ritual fails, you keep the gear. The game does not set your spawn point either. It fails if nobody is waiting, if you must choose a player first, or if the break for that player is not over.
+If the ritual cannot happen, it does not start: you keep the gear and the game tells you why. If you close the window, walk away or wait too long, you also keep the gear.
 
 ## Where rituals work
 
@@ -28,7 +29,7 @@ Your server picks one of these:
 | At a rift | Stand near an active temporal rift. |
 | Next to the player | Stand next to your friend. Your friend must be online. |
 | At a marked place | Stand near a place that an admin marked. |
-| Anywhere | First run `/rebirth target <player>`. Then use the gear. |
+| Anywhere | Use the gear anywhere and choose the friend in the window. |
 | Nowhere | Players cannot bring each other back. |
 
 "Near" means within a set distance. The default is 8 blocks.
@@ -37,11 +38,11 @@ Your server picks one of these:
 
 ![Next to the player](images/W16.gif)
 
-![Anywhere, after /rebirth target](images/W17.gif)
+![Anywhere](images/W17.gif)
 
 ## Choose your friend
 
-Run `/rebirth ghosts` to see who is waiting. If one player waits, the ritual brings that player back. If more than one player waits, the game asks you to choose. Run `/rebirth target <player>` and use the gear again.
+Run `/rebirth ghosts` to see who is waiting. If one player waits, the ritual brings that player back. If more than one player waits, a window opens at the end of the ritual and you click one. Next to a player, the ritual brings back the nearest one. You can also choose in advance with `/rebirth target <player>`; then the window does not open.
 
 The game forgets your choice after the ritual, after the player returns, and when the server restarts.
 
@@ -58,7 +59,7 @@ Your server picks one of these:
 
 A banned or offline player appears at the next login.
 
-By default the revived player appears next to you. A friend out of lives can then come to you from anywhere. Servers that do not want this choose another place.
+By default the revived player stands up where they are. With the `Rift` preset they appear next to you, so a friend out of lives can come to you from anywhere.
 
 ## Break between rituals
 

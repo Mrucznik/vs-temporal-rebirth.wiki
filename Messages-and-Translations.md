@@ -33,7 +33,7 @@ A placeholder is a name in braces, for example `{time}`. The mod checks placehol
 | `Messages.RevivedAdmin` | `{player}` | An unseen hand pulls you back into the world. |
 | `Messages.RitualDone` | `{player}` | The gear shatters. {player} will walk again. |
 | `Messages.RitualNobody` | none | Silence. Nobody is waiting to come back. |
-| `Messages.RitualChoose` | `{players}` | More than one player is waiting: {players}. Choose with /rebirth target &lt;name>, then offer the gear again. |
+| `Messages.RitualChoose` | `{players}` | More than one player is waiting: {players}. Choose with /rebirth target &lt;name>, then offer the gear again. Not sent since 0.10: a window replaced it. |
 | `Messages.RitualCooldown` | `{player}` `{time}` | {player} cannot be called back yet. Try again after: {time}. |
 | `Messages.GearLives` | `{count}` `{lives}` | The gear binds you to this place. Lives: +{count}, {lives} in total. |
 | `Messages.LivesFull` | `{lives}` | You already have {lives} lives; gears will not give you more. |

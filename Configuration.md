@@ -103,9 +103,9 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `Ritual.Where` | Where the ritual works. A normal, living player holds a temporal gear for 3.5 s and brings another back before their time. The gear is used up.<br>`Disabled`: Off (Players cannot bring each other back)<br>`Rift`: At rifts (Rifts must be enabled in the world (they are by default))<br>`NearPlayer`: Next to the player (You have to stand next to the one you revive, and they must be online. The nearest one is revived)<br>`FixedPlace`: At a marked place (Marked in game)<br>`Anywhere`: Anywhere (First /rebirth target &lt;player>. Without it the gear works as usual) | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `Rift` | always |
+| `Ritual.Where` | Where the ritual works. A normal, living player holds a temporal gear for 3.5 s and brings another back before their time. The gear is used up.<br>`Disabled`: Off (Players cannot bring each other back)<br>`Rift`: At rifts (Rifts must be enabled in the world (they are by default))<br>`NearPlayer`: Next to the player (You have to stand next to the one you revive, and they must be online. The nearest one is revived)<br>`FixedPlace`: At a marked place (Marked in game)<br>`Anywhere`: Anywhere (First /rebirth target &lt;player>. Without it the gear works as usual) | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | always |
 | `Ritual.Range` | How close you have to stand (blocks). For Rift, NearPlayer and FixedPlace. | whole number 1…256 | `8` | Ritual.Where is Rift / NearPlayer / FixedPlace |
-| `Ritual.ReviveAt` | Where the revived player appears.<br>`Caster`: Next to the reviver (Can be used as a teleport to a friend)<br>`InPlace`: Where they are (No teleport, at the nearest safe spot on the ground)<br>`Body`: Place of death<br>`Spawn`: Spawn point | `Caster`, `InPlace`, `Body`, `Spawn` | `Caster` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
+| `Ritual.ReviveAt` | Where the revived player appears.<br>`Caster`: Next to the reviver (Can be used as a teleport to a friend)<br>`InPlace`: Where they are (No teleport, at the nearest safe spot on the ground)<br>`Body`: Place of death<br>`Spawn`: Spawn point | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
 | `Ritual.CooldownHours` | Break before the same player can be revived again (hours).<br>`0` = no break. | number 0…8760; `0` = no break | `0` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
 | `Ritual.CanLiftBan` | The ritual lifts a ban. | `true`, `false` | `true` | OutOfLives is Ban; Ritual.Where is Rift / FixedPlace / Anywhere |
 
@@ -136,7 +136,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Messages.RevivedAdmin` | `{player}` | An unseen hand pulls you back into the world. |
 | `Messages.RitualDone` | `{player}` | The gear shatters. {player} will walk again. |
 | `Messages.RitualNobody` | — | Silence. Nobody is waiting to come back. |
-| `Messages.RitualChoose` | `{players}` | More than one player is waiting: {players}. Choose with /rebirth target &lt;name>, then offer the gear again. |
+| `Messages.RitualChoose` | `{players}` | More than one player is waiting: {players}. Choose with /rebirth target &lt;name>, then offer the gear again. Not sent since 0.10: a window replaced it. |
 | `Messages.RitualCooldown` | `{player}` `{time}` | {player} cannot be called back yet. Try again after: {time}. |
 | `Messages.GearLives` | `{count}` `{lives}` | The gear binds you to this place. Lives: +{count}, {lives} in total. |
 | `Messages.LivesFull` | `{lives}` | You already have {lives} lives; gears will not give you more. |

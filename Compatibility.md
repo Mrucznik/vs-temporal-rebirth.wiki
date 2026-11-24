@@ -19,6 +19,18 @@ With Downed installed:
 
 Do **not** use Temporal Lives together with Temporal Rebirth. Both mods patch the same vanilla code (the respawn check and the use of a temporal gear). Only one of them can control it. Temporal Rebirth already includes lives from gears (`Lives.PerGear`, `Lives.Max`). The code of Temporal Rebirth is its own. It does not derive from Temporal Lives.
 
+## Other mods
+
+The mod changes these game methods with Harmony patches: the use of a temporal gear (start, step, stop, cancel and its hint), the respawn check, the join check, damage to players, item pickup, player physics (for the barrier) and the death screen. Another mod that changes the same method can get in the way, for example mods for graves or corpses, other life systems, revival mods, teleport commands or combat mods.
+
+When every mod has started, Temporal Rebirth checks this for you. For each method that another mod changes too, the server log (and the client log) shows a warning:
+
+```
+[temporalrebirth] EntityPlayer.ShouldReceiveDamage is also changed by: some.mod.id. If it misbehaves, try without that mod and report it.
+```
+
+The warning does not mean that something is broken. It tells you where to look if a gear, a death or the barrier acts oddly. Downed is not listed, because it was tested together with this mod.
+
 ## Game updates
 
 The mod is built for Vintage Story **1.22.7**. It changes some places in the game with Harmony patches. The mod applies each patch separately and logs a failure:
@@ -38,7 +50,7 @@ If the log shows "Lives, ghosts and rituals are DISABLED", the mod needs an upda
 - **Rifts:** `Ritual.Where = Rift` needs rifts to be on in the world. They are on by default.
 - **Land claims:** zones use the game's claims and groups ([Place and Exile](Settings-Guide#zones-from-land-claims)). Other claims inside a zone keep their own rules.
 - **`temporalGearRespawnUses`:** with `Lives.PerGear = -1`, the number of lives per gear is the value of this world setting. If it is 0, the game does not let gears set the spawn point and the mod gives no lives.
-- **Single player and servers:** the mod runs on both sides. Install it on the clients and on the server.
+- **Clients:** the mod runs on both sides. Players get it from the Mod DB automatically when they join the server.
 - **The death screen:** the mod changes it on the client to show the lives that the server sends.
 
 ## See also

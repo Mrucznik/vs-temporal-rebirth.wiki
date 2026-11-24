@@ -10,7 +10,7 @@ All commands start with `/rebirth`. A player needs the `chat` privilege, which e
 |---|---|---|
 | `/rebirth lives` | any player | Shows your lives left, or shows that the world has unlimited lives. |
 | `/rebirth ghosts` | any player | Lists the players who are out of lives. For each player it shows when the player died and when the player returns. It can also show "has no time limit" or "on the way back". |
-| `/rebirth target <player>` | any player | Chooses the player that your next [ritual](Rituals) returns. The player must be out of lives. You cannot choose yourself. |
+| `/rebirth target <player>` | any player | Chooses in advance the player that your next [ritual](Rituals) returns, so the choice window does not open. The player must be out of lives. You cannot choose yourself. |
 | `/rebirth revive <player>` | `Admin.AllowRevive` + `temporalrebirth.revive` | Ends the penalty of a player early. The player goes to the place that `Return.At` sets. It also works for an offline player and for a player that the mod banned. A living player with 0 lives gets lives (`Return.Lives`, at least 1). |
 | `/rebirth setlives <player> <0-1000>` | `Admin.AllowSetLives` + `temporalrebirth.setlives` | Sets the lives left. The player must be online. A value above 0 revives a player who is out of lives with that number of lives. The command is refused in a world with unlimited lives. |
 | `/rebirth preset` | any player | Lists the presets with a short description. |

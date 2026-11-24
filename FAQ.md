@@ -24,7 +24,7 @@ Check these points in this order:
 2. You hold a **temporal gear**. You hold the right mouse button on a block for the full 3.5 seconds.
 3. You stand where rituals work on your server: near a rift, next to your friend, or near the marked place.
 4. A player is waiting. Run `/rebirth ghosts`.
-5. With several waiting players, or when rituals work anywhere, you ran `/rebirth target <player>` first.
+5. If a window opened, you clicked a player. Closing it keeps the gear.
 6. The break for that player is over.
 
 If the gear only set your spawn point, the game found no ritual place.
@@ -59,7 +59,7 @@ Run `/rebirth revive <player>`. It also works for offline players and for player
 Use a spare account or character. `/rebirth setlives <player> 0` makes the next death the last. To take the last life at once, run `/rebirth setlives <player> 0` and then `/entity cmd <player> kill`.
 
 **Can a friend use a ritual to teleport a player to the friend?**
-Yes, with the default `Ritual.ReviveAt = Caster`. To prevent it, set `InPlace`, `Body` or `Spawn`. You can also set `Ritual.CooldownHours`.
+Yes, with `Ritual.ReviveAt = Caster`, which the `Rift` and `Timeout` presets use. The default `Ghost` preset revives the player where the ghost is. You can also set `Ritual.CooldownHours`.
 
 **Can a player get more lives than the limit?**
 Yes. `Lives.Max` limits only gears. `/rebirth setlives` and `Return.Lives` can give more lives.

@@ -242,7 +242,7 @@ With `Time.ShowTimer` on, a player in the form Ghost, Spectator, Zombie or Playe
 <!-- settings: Time.Duration, Time.ShowTimer -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `Time.Duration` | `"12h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | Rescue: `forever`; Exile: `24h`; Timeout: `24h`; Hardcore: `7d` |
+| `Time.Duration` | `"12h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | Rift: `forever`; Exile: `24h`; Timeout: `24h`; Hardcore: `7d` |
 | `Time.ShowTimer` | `true`, `false` | `true` | — |
 <!-- /settings -->
 
@@ -274,28 +274,32 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 | Value | Where the caster stands | Who returns |
 |---|---|---|
 | `Disabled` | Rituals are off. | Nobody. |
-| `Rift` | Within `Ritual.Range` blocks of an active temporal rift. Rifts must be on in the world. They are on by default. | The waiting player. If only one player waits, the choice is automatic. Otherwise the caster chooses. |
-| `NearPlayer` | Within `Ritual.Range` blocks of the player. The player must be online. | The nearest player. If nobody is in range, the gear works as usual. |
+| `Rift` | Within `Ritual.Range` blocks of an active temporal rift. Rifts must be on in the world. They are on by default. | The waiting player. If only one player waits, the choice is automatic. Otherwise the caster chooses in a window. |
+| `NearPlayer` | Within `Ritual.Range` blocks of the player. The player must be online. | The nearest player in range. If nobody is in range, the gear works as usual. |
 | `FixedPlace` | Within `Ritual.Range` blocks of the place that `/rebirth point set ritual` marked. | Same as `Rift`. |
-| `Anywhere` | Anywhere. First run `/rebirth target <player>`. | The chosen player. Without a choice, the gear works as usual. |
+| `Anywhere` | Anywhere. | The caster chooses in a window, which also offers to set the spawn point instead. `/rebirth target <player>` chooses in advance. |
 
 - The caster must be a living player in survival or creative mode, not out of lives and not downed.
 - If the ritual fails, the mod keeps the gear and does not change the spawn point.
-- With `Rift`, only active rifts count. If nobody waits at a ritual place, the caster gets `Messages.RitualNobody`. With `Anywhere` and no valid target, the gear does the vanilla action: it sets the spawn point and gives lives.
-- If more than one player is available, the ritual fails with `Messages.RitualChoose`. The mod forgets the choice after the ritual, after the penalty of the player ends, and after a server restart.
+- With `Rift`, only active rifts count. If nobody waits at a ritual place, the caster gets `Messages.RitualNobody`.
+- While the caster holds a gear, the hint at the bottom of the screen says "Perform the ritual (N waiting)", or why a ritual is not possible here (too far, cooldown, nobody can be brought back). When nobody waits at all, the gear keeps its vanilla hint and action.
+- During the 3.5 s hold of a real ritual the caster hears a rising sound and sees rust-coloured particles and a progress bar. A ritual that the server would refuse does not start; the gear stays and the caster gets the reason.
+- If more than one player can be brought back, a window lists them with name, form, time left and online state. The gear is used up only when the caster picks a player. Closing the window, walking away, dying or waiting about 30 s keeps the gear. The server checks everything again after the pick.
+- `/rebirth target <player>` chooses in advance and skips the window. The mod forgets the choice after the ritual, after the penalty of the player ends, and after a server restart.
+- `Messages.RitualChoose` is no longer sent: the window replaced it.
 - Candidates are players who are out of lives and online, and banned players (also offline) if `Ritual.CanLiftBan` is on.
 - `Ritual.ReviveAt` sets where the revived player appears: `Caster` (two blocks from the caster, in the direction of the block that the caster used the gear on; on free ground, never inside the caster), `InPlace` (where the player is now, at the nearest safe point on the ground; no teleport), `Body` (the place of death) or `Spawn` (the spawn point of the player). For a banned or offline player this happens at the next login.
 - `Ritual.CooldownHours` is the break before a ritual can revive **the same player** again. `0` means no break. `Messages.RitualCooldown` shows when the caster can try again.
 - The revived player gets `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent`.
-- Warning: `Caster` works as a teleport to a friend. A friend who is out of lives can be brought to the caster from any place. `Caster` is the default. To prevent this, use `InPlace`, `Body` or `Spawn`, and set a cooldown.
+- Warning: `Caster` works as a teleport to a friend. A friend who is out of lives can be brought to the caster from any place. The `Rift` and `Timeout` presets use it. To prevent this, use `InPlace`, `Body` or `Spawn`, and set a cooldown.
 - Related messages: `Messages.RitualDone`, `Messages.RitualNobody`, `Messages.RitualChoose`, `Messages.RitualCooldown`, `Messages.RevivedRitual`, `Messages.AnnounceRitual`.
 
 <!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `Ritual.Where` | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `Rift` | Rescue: `Anywhere`; Undead: `NearPlayer`; Exile: `Disabled`; Hardcore: `Disabled` |
+| `Ritual.Where` | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | Rift: `Rift`; Undead: `NearPlayer`; Exile: `Disabled`; Timeout: `Rift`; Hardcore: `Disabled` |
 | `Ritual.Range` | whole number 1…256 | `8` | — |
-| `Ritual.ReviveAt` | `Caster`, `InPlace`, `Body`, `Spawn` | `Caster` | Undead: `InPlace` |
+| `Ritual.ReviveAt` | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Rift: `Caster`; Undead: `InPlace`; Timeout: `Caster` |
 | `Ritual.CooldownHours` | number 0…8760; `0` = no break | `0` | — |
 | `Ritual.CanLiftBan` | `true`, `false` | `true` | — |
 <!-- /settings -->

@@ -8,8 +8,8 @@ A preset is a set of values for all settings of the penalty: the form, the place
 
 | Preset | Summary | Form | Time | Ritual |
 |---|---|---|---|---|
-| `Classic` | The default. Same as 0.6.x. | Ghost at the place of death | until 06:00 the next day | at rifts |
-| `Rescue` | For a team | Ghost at the place of death | until someone performs a ritual | anywhere (after `/rebirth target`) |
+| `Ghost` | The default | Ghost at the place of death | until 06:00 the next day | next to the ghost; the player rises where the ghost is |
+| `Rift` | For a team | Ghost at the place of death | until someone performs a ritual | at rifts; the player appears next to the caster |
 | `Undead` | The player keeps playing, with limits | Zombie, no distance limit | until 06:00 the next day | next to the zombie, revives the zombie on the spot |
 | `Exile` | The player is sent to a set place | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then the player dies and returns with all lives | off |
 | `Timeout` | A short ban | Banned | 24 h | at rifts, lifts the ban |
@@ -20,7 +20,7 @@ A preset is a set of values for all settings of the penalty: the form, the place
 Values in **bold** are set by the preset. The other values are the defaults.
 
 <!-- preset-table -->
-| Setting | Classic | Rescue | Undead | Exile | Timeout | Hardcore |
+| Setting | Ghost | Rift | Undead | Exile | Timeout | Hardcore |
 |---|---|---|---|---|---|---|
 | `OutOfLives` | Ghost | Ghost | **Zombie** | **Player** | **Ban** | **Ban** |
 | `Ghost.Visible` | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho |
@@ -37,9 +37,9 @@ Values in **bold** are set by the preset. The other values are the defaults.
 | `Return.DieAtEnd` | false | false | false | **true** | false | false |
 | `Return.HealthPercent` | -1 | -1 | -1 | -1 | -1 | -1 |
 | `Return.SatietyPercent` | -1 | -1 | -1 | -1 | -1 | -1 |
-| `Ritual.Where` | Rift | **Anywhere** | **NearPlayer** | **Disabled** | Rift | **Disabled** |
+| `Ritual.Where` | NearPlayer | **Rift** | **NearPlayer** | **Disabled** | **Rift** | **Disabled** |
 | `Ritual.Range` | 8 | 8 | 8 | 8 | 8 | 8 |
-| `Ritual.ReviveAt` | Caster | Caster | **InPlace** | Caster | Caster | Caster |
+| `Ritual.ReviveAt` | InPlace | **Caster** | **InPlace** | InPlace | **Caster** | InPlace |
 | `Ritual.CooldownHours` | 0 | 0 | 0 | 0 | 0 | 0 |
 | `Ritual.CanLiftBan` | true | true | true | true | true | true |
 <!-- /preset-table -->
@@ -54,13 +54,13 @@ Values in **bold** are set by the preset. The other values are the defaults.
 
 | | |
 |---|---|
-| ![Ghost](images/M2-ghost.gif) **Ghost** (`Classic`, `Rescue`) | ![Zombie](images/M2-zombie.gif) **Zombie** (`Undead`) |
+| ![Ghost](images/M2-ghost.gif) **Ghost** (`Ghost`, `Rift`) | ![Zombie](images/M2-zombie.gif) **Zombie** (`Undead`) |
 | ![Exile](images/M2-exile.gif) **Exile** (`Exile`) | ![Ban](images/M2-ban.gif) **Ban** (`Timeout`, `Hardcore`) |
 
 ## Which preset to use
 
-- **Classic:** the safe default. A death is a long pause. A gear and a rift make it shorter.
-- **Rescue:** for small groups where a player is almost always online. The ghost waits until a friend performs a ritual with a spare gear.
+- **Ghost:** the default. A death is a long pause. A friend with a gear can end it early by standing next to the ghost; the player rises where the ghost is.
+- **Rift:** for small groups where a player is almost always online. The ghost has no time limit and waits until a friend performs a ritual at a rift. The player appears next to that friend.
 - **Undead:** the player keeps playing but cannot use items, open chests or build.
 - **Exile:** the mod moves the player to the marked place. The player plays normally for 24 hours within 128 blocks of that place (`Place.Radius`). At the end the player dies (the items drop by the world's rules) and returns with all starting lives.
 - **Timeout** and **Hardcore:** the player cannot join. In `Timeout`, a ritual at a rift lifts the ban. In `Hardcore` there is no ritual. Only the time or an admin ends the ban.

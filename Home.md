@@ -28,4 +28,4 @@ Start here:
 
 ## Version
 
-This wiki describes version **0.9** (the 0.9.0-dev builds). The mod converts a 0.6.x config automatically. See [Configuration](Configuration#migration-from-06x).
+This wiki describes version **0.10** (the 0.10.0-dev builds). The mod converts a 0.6.x config automatically. See [Configuration](Configuration#migration-from-06x).
