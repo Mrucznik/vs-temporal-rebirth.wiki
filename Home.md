@@ -21,7 +21,7 @@ What you can do while you wait depends on your form: [Ghost](Ghost), [Spectator]
 Start here:
 
 1. [Installation](Installation): install the mod and turn on limited lives.
-2. [Presets](Presets): pick one of six ready-made styles.
+2. [Presets](Presets): pick one of seven ready-made styles.
 3. [Settings Guide](Settings-Guide): what each group of settings does.
 4. [Configuration](Configuration): the config file, the web configurator and the full list of settings.
 5. [Commands and Permissions](Commands-and-Permissions), [Messages and Translations](Messages-and-Translations) and [Compatibility](Compatibility).

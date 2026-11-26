@@ -6,7 +6,7 @@ This page shows how long you wait, what you see, and how you come back.
 
 ## How long do I wait?
 
-Your server sets the time. It counts in real time, not game time. It continues while you are offline. The default is until 06:00 on the next day, by the server's clock. If you die at 01:00, you come back at 06:00 on the day after. Other settings use hours or days, for example 24 hours. A server can also set no end. Then only a ritual or an admin can bring you back.
+Your server sets the time. It counts in real time, not game time. It continues while you are offline. The default is until 06:00 on the next day, by the server's clock. If you die at 01:00, you come back at 06:00 on the day after. Other settings use hours or days, for example 24 hours. A server can also set no end. Then only a ritual, an admin or, on some servers, a rift can bring you back.
 
 Ask your admin if you do not know the time on your server.
 
@@ -28,6 +28,7 @@ You come back when one of these happens:
 
 - The time runs out.
 - A friend performs a [ritual](Rituals).
+- On some servers: you stay in an active rift for 5 seconds, which costs a piece of your maximum health. See [Rituals](Rituals#rifts-take-health-and-give-it-back).
 - An admin brings you back.
 
 Then:

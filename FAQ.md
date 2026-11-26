@@ -41,6 +41,9 @@ One of these is true: your server turned the timer off, the time has no end, or 
 **Why can I not leave my place?**
 The server sets a place for players who are out of lives. At the edge a barrier stops you. See [What happens when you die](What-Happens-When-You-Die#while-you-wait).
 
+**Why is my health bar shorter after I came back?**
+Your server lets rifts bring players back for a piece of their maximum health (the `DontStarve` preset does). You lost it when a friend called you back without a gear or when you came back alone at a rift. Offer a temporal gear to an active rift to get it back. See [Rituals](Rituals#rifts-take-health-and-give-it-back).
+
 ## For server admins
 
 **The mod does nothing. Why?**
