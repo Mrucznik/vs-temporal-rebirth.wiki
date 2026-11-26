@@ -4,7 +4,7 @@ This page is for server admins. It explains what each group of settings does. Th
 
 ## When a change applies
 
-- The mod **freezes** these settings for each player at the moment of death: `OutOfLives`, `Ghost.*`, `Zombie.*`, `Place.*`, `Time.*` and `Return.*`. A change does not affect players who are already out of lives. To end their penalty, use `/rebirth revive <player>`.
+- The mod **freezes** these settings for each player at the moment of death: `OutOfLives`, `Ghost.*`, `Zombie.*`, `Exile.*`, `Place.*`, `Time.*` and `Return.*`. A change does not affect players who are already out of lives. To end their penalty, use `/rebirth revive <player>`.
 - The mod reads the settings for lives, ritual, administration and messages at the time of use.
 - A change of preset keeps the Lives, Admin and Messages settings.
 
@@ -67,8 +67,8 @@ If a ritual or an admin revives a player **while the player is offline**, the mo
 |---|---|---|---|---|
 | `Ghost` | spectator, **no** pass-through | flies | none | a wisp. A player who holds a temporal gear also sees an echo (`Ghost.Visible`). |
 | `Spectator` | spectator, pass-through blocks | flies through walls | none | no |
-| `Zombie` | survival | walks | only with `Zombie.CanUseItems`; bare-handed attacks are always allowed | tinted body and glow (`Zombie.Glow`) |
-| `Player` | survival | walks | full (in a zone: as `Place.Access` says) | as a normal player |
+| `Zombie` | survival | walks | limited by `Zombie.Can...`; by default only bare-handed attacks | tinted body and glow (`Zombie.Glow`) |
+| `Player` | survival | walks | full, unless `Exile.Can...` limits it (in a zone: also as `Place.Access` says) | as a normal player |
 | `Ban` | none, the player is kicked | cannot join | none | no |
 
 <!-- settings: OutOfLives -->
@@ -102,13 +102,29 @@ Each player's computer draws the wisp and the echo. If the echo shader does not 
 
 ### Zombie
 
-Without `Zombie.CanUseItems` a zombie cannot use an item in the hand, pick up items, use blocks, place or break blocks, or interact with creatures. It can attack with bare hands. An attack with an item in the hand is refused. With `Zombie.CanUseItems = true` only the place and the time limit the zombie. `Zombie.Glow` tints the body and adds a glow. In a zone, `Place.Access` can allow use or building, but the zombie rules still apply.
+Six switches decide what a zombie may still do:
 
-<!-- settings: OutOfLives, Zombie.CanUseItems, Zombie.Glow -->
+| Key | When it is `false`, the player cannot |
+|---|---|
+| `...CanUseItems` | use an item in the hand: weapons, tools, food, throwing, the temporal gear. Dropping an item is always allowed. |
+| `...CanBuild` | place or break blocks |
+| `...CanUseBlocks` | use blocks: doors, chests, ovens and other blocks that open or are worked |
+| `...CanTouchCreatures` | right-click creatures: riding, feeding, milking, trading |
+| `...CanPickUp` | pick up items from the ground |
+| `...CanHit` | hit players or creatures. With items allowed this also stops weapons. |
+
+By default a zombie has every switch off except `Zombie.CanHit`: it fights bare-handed and nothing else. An attack with an item in the hand is refused when items are not allowed. The player's own game does not even swing what the server would refuse, and shows a message. `Zombie.Glow` tints the body and adds a glow. In a zone, `Place.Access` can allow use or building, but the form's limits still apply.
+
+<!-- settings: OutOfLives, Zombie.*, Zombie.Glow -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
 | `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 | `Zombie.CanUseItems` | `true`, `false` | `false` | — |
+| `Zombie.CanBuild` | `true`, `false` | `false` | — |
+| `Zombie.CanUseBlocks` | `true`, `false` | `false` | — |
+| `Zombie.CanTouchCreatures` | `true`, `false` | `false` | — |
+| `Zombie.CanPickUp` | `true`, `false` | `false` | — |
+| `Zombie.CanHit` | `true`, `false` | `true` | — |
 | `Zombie.Glow` | `true`, `false` | `true` | — |
 <!-- /settings -->
 
@@ -132,12 +148,18 @@ The `Place.*` settings, the timer and `Return.DieAtEnd` have no effect on a ban.
 
 ### Normal player (exile)
 
-The mod makes the player a survival player and moves the player to the place. A player in this form has no item limits. In a zone, `Place.Access` sets what the player can do: `Traverse` (stay only), `Use` (use blocks) or `All` (build and break). The `Exile` preset uses this form with `Return.DieAtEnd`: the player dies just before the time ends. The belongings drop by the world's rules. The death costs no life. A player with no distance limit and no zone can leave the place. The `Exile` preset sets `Place.Radius = 128` to prevent this.
+The mod makes the player a survival player and moves the player to the place. By default a player in this form has no limits. The six switches of the zombie also exist with the prefix `Exile.`, all on by default ([Zombie](#zombie) lists what each one stops). Switch some off to give exiles part of a zombie's limits, for example no building (`Exile.CanBuild = false`) or no weapons (`Exile.CanUseItems = false`). The look does not change. In a zone, `Place.Access` sets what the player can do: `Traverse` (stay only), `Use` (use blocks) or `All` (build and break). The `Exile` preset uses this form with `Return.DieAtEnd`: the player dies just before the time ends. The belongings drop by the world's rules. The death costs no life. A player with no distance limit and no zone can leave the place. The `Exile` preset sets `Place.Radius = 128` to prevent this.
 
-<!-- settings: OutOfLives, Place.Access, Return.DieAtEnd -->
+<!-- settings: OutOfLives, Exile.*, Place.Access, Return.DieAtEnd -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
 | `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `Exile.CanUseItems` | `true`, `false` | `true` | — |
+| `Exile.CanBuild` | `true`, `false` | `true` | — |
+| `Exile.CanUseBlocks` | `true`, `false` | `true` | — |
+| `Exile.CanTouchCreatures` | `true`, `false` | `true` | — |
+| `Exile.CanPickUp` | `true`, `false` | `true` | — |
+| `Exile.CanHit` | `true`, `false` | `true` | — |
 | `Place.Access` | `Traverse`, `Use`, `All` | `All` | — |
 | `Return.DieAtEnd` | `true`, `false` | `false` | Exile: `true` |
 <!-- /settings -->

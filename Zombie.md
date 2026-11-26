@@ -6,8 +6,8 @@ A zombie walks around, but with limits.
 
 ## What you can do
 
-- Walk, fight and take damage.
-- Attack with bare hands.
+- Walk and take damage.
+- Attack with bare hands, if your server allows hitting (it does by default).
 
 ## What you cannot do
 
@@ -20,7 +20,7 @@ If your server uses the default rules, you cannot:
 - use creatures (no riding, feeding or trading),
 - attack with an item in your hand.
 
-Your server can allow items. You also cannot leave your place. Your place can be a land claim area. There you still follow the zombie rules.
+Your server can allow each of these separately, and can also forbid hitting. If you try something you may not do, you see a message. You also cannot leave your place. Your place can be a land claim area. There the zombie's limits still apply.
 
 ## What other players see
 
@@ -41,4 +41,4 @@ See [Coming back](Coming-Back). Friends can bring you back sooner with a [ritual
 
 ## For admins
 
-Settings for zombies: [Settings Guide](Settings-Guide#forms).
+Settings for zombies: [Settings Guide](Settings-Guide#zombie).

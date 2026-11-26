@@ -68,10 +68,21 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Zombie`: Zombie (Walks the world, with restrictions)<br>`Player`: Normal player (Plays on normally. Only the place and the time limit them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | always |
+| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Zombie`: Zombie (Walks the world, with restrictions)<br>`Player`: Normal player (Plays on. The place, the time and any limits you switch on hold them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | always |
 | `Ghost.Visible` | How others see it.<br>`Nobody`: Not at all<br>`Wisp`: Wisp (A floating ball of light. You cannot tell who it is)<br>`WispAndEcho`: Wisp and echo (A wisp, and for a player holding a temporal gear: a rippling silhouette with a name) | `Nobody`, `Wisp`, `WispAndEcho` | `WispAndEcho` | OutOfLives is Ghost |
-| `Zombie.CanUseItems` | Can use items. Without this it uses nothing in hand, picks nothing up and opens no chests. It can only hit with bare hands. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanBuild` | Can place and break blocks. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `false` | OutOfLives is Zombie |
+| `Zombie.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Zombie |
 | `Zombie.Glow` | Looks like a zombie. Tinted body and a glow, visible to everyone. | `true`, `false` | `true` | OutOfLives is Zombie |
+| `Exile.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `true` | OutOfLives is Player |
+| `Exile.CanBuild` | Can place and break blocks. | `true`, `false` | `true` | OutOfLives is Player |
+| `Exile.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `true` | OutOfLives is Player |
+| `Exile.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `true` | OutOfLives is Player |
+| `Exile.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `true` | OutOfLives is Player |
+| `Exile.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Player |
 
 ### Where they stay
 
@@ -80,7 +91,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Place.At` | Where the player stays.<br>`Body`: Place of death<br>`Spawn`: Spawn point (Where the player usually respawns)<br>`Fixed`: Marked place (One for everyone, marked in game)<br>`Zone`: Zone (An area made of land claims. The player cannot leave it; others may enter) | `Body`, `Spawn`, `Fixed`, `Zone` | `Body` | OutOfLives is Ghost / Spectator / Zombie / Player |
 | `Place.Radius` | How far they can go (blocks). Not used by Zone.<br>`0` = no limit. | whole number 0…10000; `0` = no limit | `24` | OutOfLives is Ghost / Spectator / Zombie / Player; Place.At is Body / Spawn / Fixed |
 | `Place.Group` | Group whose claims form the zone. One word. The player does not have to belong to it. Only for Zone. | one word, up to 40 characters | `afterlife` | OutOfLives is Ghost / Spectator / Zombie / Player; Place.At is Zone |
-| `Place.Access` | What they may do in the zone. Only for Zone. Zombie restrictions still apply.<br>`Traverse`: Only be there<br>`Use`: Use things (Doors, chests and other blocks, no building)<br>`All`: Build and break | `Traverse`, `Use`, `All` | `All` | OutOfLives is Zombie / Player; Place.At is Zone |
+| `Place.Access` | What they may do in the zone. Only for Zone. The form's limits still apply.<br>`Traverse`: Only be there<br>`Use`: Use things (Doors, chests and other blocks, no building)<br>`All`: Build and break | `Traverse`, `Use`, `All` | `All` | OutOfLives is Zombie / Player; Place.At is Zone |
 
 ### For how long
 
