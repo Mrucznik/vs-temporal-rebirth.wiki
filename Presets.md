@@ -70,10 +70,10 @@ Values in **bold** are set by the preset. The other values are the defaults.
 
 ## The four forms
 
-| | |
-|---|---|
-| ![Ghost](images/M2-ghost.gif) **Ghost** (`Ghost`, `Rift`, `DontStarve`) | ![Zombie](images/M2-zombie.gif) **Zombie** (`Drifter`) |
-| ![Exile](images/M2-exile.gif) **Exile** (`Exile`) | ![Ban](images/M2-ban.gif) **Ban** (`Timeout`, `Hardcore`) |
+- [Ghost](Ghost): `Ghost`, `Rift`, `DontStarve`
+- [Zombie](Zombie): `Drifter`
+- [Exile](Exile): `Exile`
+- [Ban](Ban): `Timeout`, `Hardcore`
 
 ## Which preset to use
 

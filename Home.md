@@ -2,8 +2,6 @@
 
 Temporal Rebirth is a mod for Vintage Story. You can earn extra lives with temporal gears. When you lose your last life, you are not out of the game for good. You become a ghost, a zombie or something similar for a while. Then you come back. Your friends can bring you back sooner.
 
-![The last death: a wisp, a gear, an echo, a ritual, and the return](images/M1.gif)
-
 ## I am a player
 
 Start here:

@@ -36,8 +36,6 @@ To keep the 0.6.x behavior, the converted file sets `Ghost.Visible: Nobody` and 
 
 ## The web configurator
 
-![The web configurator](images/M5.gif)
-
 The configurator is a static web page. It creates a file or a command for you. Pick a style (preset), change the details, read what happens to the player, and copy the result. It has English, Polish, German and Russian. It does not connect to your server.
 
 - **Address:** [mrucznik.github.io/vs-temporal-rebirth/configurator](https://mrucznik.github.io/vs-temporal-rebirth/configurator/). The source is `docs/configurator/index.html` in the [repository](https://github.com/Mrucznik/vs-temporal-rebirth). It also works from a local copy of the repository without a server.
@@ -46,8 +44,6 @@ The configurator is a static web page. It creates a file or a command for you. P
 - **Not set by the configurator:** the world's `playerlives` (the page shows `/worldconfig playerlives <n>`) and the `Admin.*` switches (file only).
 
 ## `/rebirth import`
-
-![Import and the change list](images/W18.gif)
 
 `/rebirth import <code>` applies a code from the configurator. The code describes the **complete** settings: the preset and the differences from it. Settings that the code does not contain return to their defaults, also Lives and Messages. The exception is the `Admin.*` switches: a code never changes them. The answer lists each changed setting (`Key: old → new`), names the `.bak` file with the previous settings, and lists everything that the mod could not read. If nothing changes, the answer says so. The command needs `Admin.AllowEdit` and the privilege `temporalrebirth.edit`.
 

@@ -2,8 +2,6 @@
 
 A spectator is like a ghost, but passes through walls.
 
-![The spectator flying through walls](images/W7.gif)
-
 ## What you can do
 
 - Fly through walls and watch everything.

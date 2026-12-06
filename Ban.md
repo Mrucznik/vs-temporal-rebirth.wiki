@@ -2,8 +2,6 @@
 
 The server removes you from the game. You cannot join until the time runs out or someone lifts the ban.
 
-![A ritual lifts a ban](images/W11.gif)
-
 ## What happens
 
 1. You lose your last life. A moment later the server disconnects you. The server shows a message. The message tells you when you can return.
@@ -11,8 +9,6 @@ The server removes you from the game. You cannot join until the time runs out or
 3. When the time ends, you can join. You return at once, with at least one life.
 
 If the time is unlimited, the message says that only a ritual or an admin can bring you back.
-
-![The ban form](images/M2-ban.gif)
 
 ## Lifting the ban early
 

@@ -192,8 +192,6 @@ The barrier is the boundary of the place. The player's own client stops the play
 | `Place.Radius` | whole number 0…10000; `0` = no limit | `24` | Drifter: `0`; Exile: `128`; DontStarve: `0` |
 <!-- /settings -->
 
-![Setting the start place](images/W12.gif)
-
 ### Marked places
 
 An admin marks places with these commands:
@@ -211,8 +209,6 @@ An admin marks places with these commands:
 Setting and clearing need the `Admin.AllowPoints` switch and the `temporalrebirth.points` privilege. See [Commands and Permissions](Commands-and-Permissions). If a setting needs a marked place that does not exist, the answer to `/rebirth preset`, `config` or `import` says so.
 
 ### Zones from land claims
-
-![A zone made of claims](images/W13.gif)
 
 With `Place.At = Zone`, the zone is the sum of all land claims that are shared with the player group `Place.Group` (default `afterlife`). The claims define only the shape. Other players can enter the zone and keep their normal claim rights. Players who are out of lives must stay in the zone. They get the rights that `Place.Access` sets:
 

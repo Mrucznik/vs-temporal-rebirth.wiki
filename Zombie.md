@@ -2,8 +2,6 @@
 
 A zombie walks around, but with limits. By default it looks like a drifter.
 
-![A zombie failing to open a chest](images/W8.gif)
-
 ## What you can do
 
 - Walk and take damage.

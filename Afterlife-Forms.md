@@ -2,8 +2,6 @@
 
 After you lose your last life, you get a form. The form decides what you can do while you wait. Your server picks the form. The default is [Ghost](Ghost).
 
-![The four forms: ghost, zombie, exile, ban](images/M2-ghost.gif)
-
 | Form | You can | You cannot | Other players see |
 |---|---|---|---|
 | [Ghost](Ghost) | fly and watch | touch anything, pass through walls | a wisp. A player who holds a temporal gear sees an echo with your name. |

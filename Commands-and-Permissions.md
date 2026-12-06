@@ -25,8 +25,6 @@ All commands start with `/rebirth`. A player needs the `chat` privilege, which e
 
 A change by `preset`, `config` or `import` applies to later deaths. The answer shows a reminder if a marked place, a land-claim zone or the Downed mod is missing.
 
-![Import and the change list](images/W18.gif)
-
 The `<setting>` names are the keys in [Configuration](Configuration#full-reference). They are not case-sensitive.
 
 ## Privileges

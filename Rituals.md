@@ -2,8 +2,6 @@
 
 A ritual brings back a friend who is out of lives, before the time runs out. You need a temporal gear. On some servers a rift can also bring a friend back without a gear, for a piece of their health; see [Rifts take health and give it back](#rifts-take-health-and-give-it-back).
 
-![The last death, and the return: a ritual at a rift](images/M1.gif)
-
 ## Who can perform a ritual
 
 You can perform a ritual if you are alive, you are not downed, and you are not out of lives. Ghosts, spectators, zombies and exiled players cannot.
@@ -33,12 +31,6 @@ Your server picks one of these:
 | Nowhere | Players cannot bring each other back. |
 
 "Near" means within a set distance. The default is 8 blocks.
-
-![At a rift](images/W15.gif)
-
-![Next to the player](images/W16.gif)
-
-![Anywhere](images/W17.gif)
 
 ## Choose your friend
 

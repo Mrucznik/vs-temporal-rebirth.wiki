@@ -2,8 +2,6 @@
 
 This page shows how long you wait, what you see, and how you come back.
 
-![The end of the penalty: death, and the return](images/W10.gif)
-
 ## How long do I wait?
 
 Your server sets the time. It counts in real time, not game time. It continues while you are offline. The default is until 06:00 on the next day, by the server's clock. If you die at 01:00, you come back at 06:00 on the day after. Other settings use hours or days, for example 24 hours. A server can also set no end. Then only a ritual, an admin or, on some servers, a rift can bring you back.
@@ -11,8 +9,6 @@ Your server sets the time. It counts in real time, not game time. It continues w
 Ask your admin if you do not know the time on your server.
 
 ## The timer
-
-![The last seconds of the timer](images/W14.gif)
 
 A timer at the top center of the screen shows how long you wait. It shows `m:ss`, `h:mm:ss`, or days and a time, for example `2d 03:12:45`. You do not see a timer in these cases:
 
