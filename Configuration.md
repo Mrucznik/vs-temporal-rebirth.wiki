@@ -73,7 +73,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Zombie.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Zombie.CanThrow` | Can throw stones. Holding the right button with an empty hand throws a stone like a drifter: 1 damage, once every 3 seconds. The stone does not stay on the ground. | `true`, `false` | `true` | OutOfLives is Zombie |
+| `Zombie.CanThrow` | Can throw stones. Gets stones of the rock where it died, one every 3 seconds, up to 5 at once, and throws them as any player does. Thrown ones do not stay on the ground; they are gone after the return. | `true`, `false` | `true` | OutOfLives is Zombie |
 | `Zombie.Unstable` | Temporal stability at zero. Sees the world as at the lowest stability, but loses no health to it and does not draw drifters. | `true`, `false` | `true` | OutOfLives is Zombie |
 | `Zombie.DriftersIgnore` | Drifters do not attack it. Hostile drifters treat it as one of their own. Other creatures attack as usual. | `true`, `false` | `true` | OutOfLives is Zombie |
 | `Exile.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `true` | OutOfLives is Player |
