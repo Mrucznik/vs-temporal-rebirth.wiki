@@ -5,7 +5,7 @@ The server sets the world's `playerlives`: the number of lives that everyone has
 ## The path
 
 1. **You die and you have lives left.** You respawn as usual. The death screen shows how many lives you have left. See [Lives](Lives).
-2. **You lose your last life.** After a moment you become something else. By default you become a [ghost](Ghost). Your server can also make you a [drifter](Drifter), a [spectator](Spectator), a normal player in [exile](Exile), or [ban](Ban) you for a time. See [Afterlife Forms](Afterlife-Forms).
+2. **You lose your last life.** The chat tells you when you come back and every way back your server allows (a friend's ritual, a rift). After a moment you become something else. By default you become a [ghost](Ghost). Your server can also make you a [drifter](Drifter), a [spectator](Spectator), a normal player in [exile](Exile), or [ban](Ban) you for a time. See [Afterlife Forms](Afterlife-Forms).
 3. **You wait.** You must stay in one place. By default it is the area within 24 blocks of where you died. A timer at the top of the screen shows how long you wait. See [Coming back](Coming-Back).
 4. **You come back.** This happens when the time runs out. A friend can bring you back sooner with a [ritual](Rituals). An admin can also bring you back.
 5. **You play again.** By default you appear at your spawn point with one life.

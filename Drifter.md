@@ -9,7 +9,7 @@ After your last life you walk the world in a drifter's body, with limits. In the
 - Throw stones: you get loose stones of the rock where you died in a free hotbar slot, one every 3 seconds, up to 5. Take them in hand and throw them as anyone does (hold the right mouse button). Thrown stones do not stay on the ground, and the stones are gone when you come back.
 - Crawl: sneak, and the drifter crawls on the ground. Downed (with the Downed mod), it crawls too.
 - See from a drifter's eyes: lower than a player's, lower still while crawling.
-- Fight bare-handed at a drifter's pace: about one swing in 0.7 seconds.
+- Fight bare-handed at a drifter's pace: one swing a second, with its attack.
 - Walk among drifters: they take you for one of their own and do not attack (if your server keeps this on).
 
 ## What you cannot do

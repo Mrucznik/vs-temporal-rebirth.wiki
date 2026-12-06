@@ -64,7 +64,7 @@ Some servers (the `DontStarve` and `Drifter` presets, or the settings below) let
 - **Without a gear:** stand at an active rift that your friend's ghost is at too, and hold the right mouse button with an empty hand (or anything but a gear). A line under the crosshair tells you when you can. Your friend comes back, but loses a piece of **maximum health for good**: 2 by default. You lose nothing.
 - **Alone:** a ghost that flies into an active rift and stays there for 5 seconds, or a drifter that walks into one, comes back to life by itself. A bar shows how far it is. It costs the same health.
 - **The limit:** a revival for health must leave some maximum health (5 by default). A player with less comes back only by a ritual with a gear.
-- **Buying it back:** look at an active rift and hold a temporal gear when nobody is waiting there. The hint says "Offer the gear to the rift, looking at it (+2 health)". The rift takes the gear, gives back as much health as one revival took, and stays open. The health bar marks the lost part in dark rust until then.
+- **Buying it back:** look at an active rift and hold a temporal gear when nobody is waiting there. The hint says "Offer the gear to the rift, looking at it (+2 health)". The rift takes the gear, gives back as much health as one revival took, and stays open. The health bar marks the lost part in purple until then.
 
 A ritual with a gear works as always and costs no health.
 
