@@ -5,7 +5,7 @@ The server sets the world's `playerlives`: the number of lives that everyone has
 ## The path
 
 1. **You die and you have lives left.** You respawn as usual. The death screen shows how many lives you have left. See [Lives](Lives).
-2. **You lose your last life.** After a moment you become something else. By default you become a [ghost](Ghost). Your server can also make you a [spectator](Spectator), a [zombie](Zombie), a normal player in [exile](Exile), or [ban](Ban) you for a time. See [Afterlife Forms](Afterlife-Forms).
+2. **You lose your last life.** After a moment you become something else. By default you become a [ghost](Ghost). Your server can also make you a [drifter](Drifter), a [spectator](Spectator), a normal player in [exile](Exile), or [ban](Ban) you for a time. See [Afterlife Forms](Afterlife-Forms).
 3. **You wait.** You must stay in one place. By default it is the area within 24 blocks of where you died. A timer at the top of the screen shows how long you wait. See [Coming back](Coming-Back).
 4. **You come back.** This happens when the time runs out. A friend can bring you back sooner with a [ritual](Rituals). An admin can also bring you back.
 5. **You play again.** By default you appear at your spawn point with one life.
@@ -19,7 +19,7 @@ The server sets the world's `playerlives`: the number of lives that everyone has
 
 ## If you log out
 
-- **While you wait:** the timer keeps running, also while you are offline and while the server is off. When you log in, you are in the same state as before. You stay where you were, if you were inside your place.
+- **While you wait:** the timer keeps running, also while you are offline and while the server is off (a server can make it count only while you play). When you log in, you are in the same state as before. You stay where you were, if you were inside your place.
 - **If the time ended while you were away:** your return starts when you log in.
 - **If you are banned:** you cannot join until the time ends. After that you can join, and you return at once.
 - **If a friend or an admin brought you back while you were offline:** you return when you log in.

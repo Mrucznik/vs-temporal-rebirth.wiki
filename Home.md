@@ -1,6 +1,6 @@
 # Temporal Rebirth
 
-Temporal Rebirth is a mod for Vintage Story. You can earn extra lives with temporal gears. When you lose your last life, you are not out of the game for good. You become a ghost, a zombie or something similar for a while. Then you come back. Your friends can bring you back sooner.
+Temporal Rebirth is a mod for Vintage Story. You can earn extra lives with temporal gears. When you lose your last life, you are not out of the game for good. You become a ghost, a drifter or something similar for a while. Then you come back. Your friends can bring you back sooner.
 
 ## I am a player
 
@@ -12,7 +12,7 @@ Start here:
 4. [Rituals](Rituals): how to bring a friend back.
 5. [FAQ](FAQ): quick answers.
 
-What you can do while you wait depends on your form: [Ghost](Ghost), [Spectator](Spectator), [Zombie](Zombie), [Exile](Exile) or [Ban](Ban). Your server decides which one you get. See [Afterlife Forms](Afterlife-Forms).
+What you can do while you wait depends on your form: [Ghost](Ghost), [Drifter](Drifter), [Exile](Exile), [Spectator](Spectator) or [Ban](Ban). Your server decides which one you get. See [Afterlife Forms](Afterlife-Forms).
 
 ## I run a server
 

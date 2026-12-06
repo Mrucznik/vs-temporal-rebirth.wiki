@@ -6,10 +6,10 @@
 You become a ghost, or another form that your server sets. You wait, or a friend brings you back. See [What happens when you die](What-Happens-When-You-Die).
 
 **I logged out as a ghost. Does the clock stop?**
-No. The time is real time. It continues while you are offline and while the server is stopped. If the time ended before you log in, you return when you log in.
+Not by default. The time is real time. It continues while you are offline and while the server is stopped. If the time ended before you log in, you return when you log in. A server can turn off `Time.Offline`; then only your time in the game counts.
 
 **Can I wait out the time by logging out?**
-Yes, for every form. The time runs while you are offline.
+Yes, unless your server turned off `Time.Offline`. Then only the time in the game counts. A ban always runs out while you are away.
 
 **What happens to my inventory when I lose the last life?**
 The mod does not change it. The world's death rules apply to the death. The same rules apply to the death at the end of an exile.

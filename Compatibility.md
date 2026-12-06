@@ -12,7 +12,7 @@ With Downed installed:
 - With `Deaths`, being downed costs nothing. Only the death that follows (bleeding out, giving up, execution) counts.
 - A downed player cannot perform a [ritual](Rituals).
 - Being downed while out of lives costs nothing and does not end the penalty. When the player returns, the mod stands the player up (`/downed revive`). The player then does not lose the life that the player gets at the return.
-- When the mod revives a player itself, it clears the Downed flags "died while downed". This happens when the mod makes a ghost or a zombie, at a ritual and at the return. Downed does the same at a vanilla respawn.
+- When the mod revives a player itself, it clears the Downed flags "died while downed". This happens when the mod makes a ghost or a drifter, at a ritual and at the return. Downed does the same at a vanilla respawn.
 - The attribute names of Downed are internal. The mod was tested with Downed **2.7.6** and **2.9.4**. With another version the mod logs a warning. If downed players can perform rituals, report it.
 
 ## Temporal Lives

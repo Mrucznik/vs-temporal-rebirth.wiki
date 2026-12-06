@@ -71,7 +71,7 @@ Values in **bold** are set by the preset. The other values are the defaults.
 ## The four forms
 
 - [Ghost](Ghost): `Ghost`, `Rift`, `DontStarve`
-- [Zombie](Zombie): `Drifter`
+- [Drifter](Drifter): `Drifter`
 - [Exile](Exile): `Exile`
 - [Ban](Ban): `Timeout`, `Hardcore`
 

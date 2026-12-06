@@ -15,7 +15,7 @@ The server saves the phase of each player with the world. A logout, a crash or a
 | Phase | What happens |
 |---|---|
 | **Dying** | The mod counts the death that used the last life. About 1.5 seconds later the mod revives the player and gives the player the form that the settings define. The game's death screen would open at 2.5 seconds, so the mod acts first. `Messages.AnnounceOut` goes to everyone. |
-| **Serving** | The player has the form and stays in the place. The clock runs in real time, also while the player is offline. A ritual or an admin can end the phase early. |
+| **Serving** | The player has the form and stays in the place. The clock runs in real time, also while the player is offline (unless `Time.Offline` is off). A ritual or an admin can end the phase early. |
 | **Returning** | The mod moves the player to the return point. It waits until the land there is loaded. Then the player is mortal again, with `Return.Lives` lives and the set health and satiety. The mod removes the player from the list of players out of lives. |
 
 | Phase | Logout | Login |
@@ -250,6 +250,8 @@ To create a zone, run these commands. The configurator writes them for your grou
 ## Time and return
 
 `Time.Duration` is the length of the penalty. It counts from the moment of death in **real time**. It continues while the player is offline.
+
+With `Time.Offline` off, only the time the player spends online counts: 12h means 12 hours in the game. With "next day 06:00" the length is the time from the death to that hour. A ban always counts real time, because a banned player cannot be online.
 
 | Format | Example | Meaning |
 |---|---|---|

@@ -96,7 +96,8 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `Time.Duration` | For how long. Real time, not game time. It also runs while the player is offline. For example "12h", "7d", "next day 06:00" or "forever". | `"12h"`, `"0.5h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | always |
+| `Time.Duration` | For how long. Real time, not game time. For example "12h", "7d", "next day 06:00" or "forever". | `"12h"`, `"0.5h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | always |
+| `Time.Offline` | Time runs offline. Off: only time spent in the game counts, so nobody can wait it out away from the server. With a ban the time always runs. | `true`, `false` | `true` | not with `forever` or a ban |
 | `Time.ShowTimer` | Timer on screen. The player always sees at the top of the screen how long until they return. | `true`, `false` | `true` | OutOfLives is Ghost / Spectator / Zombie / Player; Time.Duration is not forever |
 
 ### Return
