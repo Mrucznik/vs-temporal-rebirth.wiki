@@ -68,15 +68,18 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Zombie`: Zombie (Walks the world, with restrictions)<br>`Player`: Normal player (Plays on. The place, the time and any limits you switch on hold them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | always |
+| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Zombie`: Zombie (Walks the world, with restrictions. Looks like a drifter by default)<br>`Player`: Normal player (Plays on. The place, the time and any limits you switch on hold them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | always |
 | `Ghost.Visible` | How others see it.<br>`Nobody`: Not at all<br>`Wisp`: Wisp (A floating ball of light. You cannot tell who it is)<br>`WispAndEcho`: Wisp and echo (A wisp, and for a player holding a temporal gear: a rippling silhouette with a name) | `Nobody`, `Wisp`, `WispAndEcho` | `WispAndEcho` | OutOfLives is Ghost |
+| `Zombie.Look` | What it looks like.<br>`Drifter`: Drifter (The game's drifter body. When sneaking it crawls like one)<br>`Zombie`: Zombie (Its own body, tinted pale green, with a faint glow)<br>`Normal`: Normal player (Nothing sets it apart) | `Drifter`, `Zombie`, `Normal` | `Drifter` | OutOfLives is Zombie |
 | `Zombie.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanBuild` | Can place and break blocks. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `false` | OutOfLives is Zombie |
 | `Zombie.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Zombie.Glow` | Looks like a zombie. Tinted body and a glow, visible to everyone. | `true`, `false` | `true` | OutOfLives is Zombie |
+| `Zombie.CanThrow` | Can throw stones. Holding the right button with an empty hand throws a stone like a drifter: 1 damage, once every 3 seconds. The stone does not stay on the ground. | `true`, `false` | `true` | OutOfLives is Zombie |
+| `Zombie.Unstable` | Temporal stability at zero. Sees the world as at the lowest stability, but loses no health to it and does not draw drifters. | `true`, `false` | `true` | OutOfLives is Zombie |
+| `Zombie.DriftersIgnore` | Drifters do not attack it. Hostile drifters treat it as one of their own. Other creatures attack as usual. | `true`, `false` | `true` | OutOfLives is Zombie |
 | `Exile.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `true` | OutOfLives is Player |
 | `Exile.CanBuild` | Can place and break blocks. | `true`, `false` | `true` | OutOfLives is Player |
 | `Exile.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `true` | OutOfLives is Player |
@@ -97,7 +100,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `Time.Duration` | For how long. Real time, not game time. It also runs while the player is offline. For example "12h", "7d", "next day 06:00" or "forever". | `"12h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | always |
+| `Time.Duration` | For how long. Real time, not game time. It also runs while the player is offline. For example "12h", "7d", "next day 06:00" or "forever". | `"12h"`, `"0.5h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | always |
 | `Time.ShowTimer` | Timer on screen. The player always sees at the top of the screen how long until they return. | `true`, `false` | `true` | OutOfLives is Ghost / Spectator / Zombie / Player; Time.Duration is not forever |
 
 ### Return
@@ -114,11 +117,14 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `Ritual.Where` | Where the ritual works. A normal, living player holds a temporal gear for 3.5 s and brings another back before their time. The gear is used up.<br>`Disabled`: Off (Players cannot bring each other back)<br>`Rift`: At rifts (Rifts must be enabled in the world (they are by default))<br>`NearPlayer`: Next to the player (You have to stand next to the one you revive, and they must be online. The nearest one is revived)<br>`FixedPlace`: At a marked place (Marked in game)<br>`Anywhere`: Anywhere (First /rebirth target &lt;player>. Without it the gear works as usual) | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | always |
+| `Ritual.Where` | Where the ritual works. A normal, living player holds a temporal gear for 3.5 s and brings another back before their time. The gear is used up.<br>`Disabled`: Off (Players cannot bring each other back)<br>`Rift`: At rifts (Rifts must be enabled in the world (they are by default))<br>`NearPlayer`: Next to the player (You have to stand next to the one you revive, and they must be online. The one you look at is revived; with several nearby and none looked at, a choice opens)<br>`FixedPlace`: At a marked place (Marked in game)<br>`Anywhere`: Anywhere (The gear opens a list of who is waiting; there it can also bind you to the place as usual. /rebirth target &lt;player> chooses in advance) | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | always |
 | `Ritual.Range` | How close you have to stand (blocks). For Rift, NearPlayer and FixedPlace. | whole number 1…256 | `8` | Ritual.Where is Rift / NearPlayer / FixedPlace |
 | `Ritual.ReviveAt` | Where the revived player appears.<br>`Caster`: Next to the reviver (Can be used as a teleport to a friend)<br>`InPlace`: Where they are (No teleport, at the nearest safe spot on the ground)<br>`Body`: Place of death<br>`Spawn`: Spawn point | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
 | `Ritual.CooldownHours` | Break before the same player can be revived again (hours).<br>`0` = no break. | number 0…8760; `0` = no break | `0` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
 | `Ritual.CanLiftBan` | The ritual lifts a ban. | `true`, `false` | `true` | OutOfLives is Ban; Ritual.Where is Rift / FixedPlace / Anywhere |
+| `Ritual.HealthCost` | Revival at a rift for health (bars). At an active rift that a ghost is at too, a living player holds the right button without a gear. The revived player loses this much maximum health for good. A gear offered to a rift gives the same back. The ritual with a gear still works, at no cost in health.<br>`0` = off. | whole number 0…50; `0` = off | `0` | always |
+| `Ritual.HealthMin` | Least health that must remain (bars). Whom a revival would push below this comes back only by a ritual with a gear. | whole number 1…50 | `5` | always |
+| `Ritual.SelfAtRift` | Can come back alone at a rift. A ghost that hangs in an active rift for a few seconds, or a zombie that stands in one, comes back to life next to it. It pays in health like a revival for health (when that is off, for free). | `true`, `false` | `false` | always |
 
 ### Administration
 

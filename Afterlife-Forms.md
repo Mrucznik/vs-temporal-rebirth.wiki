@@ -8,7 +8,7 @@ After you lose your last life, you get a form. The form decides what you can do 
 |---|---|---|---|
 | [Ghost](Ghost) | fly and watch | touch anything, pass through walls | a wisp. A player who holds a temporal gear sees an echo with your name. |
 | [Spectator](Spectator) | fly through walls and watch | touch anything | nothing |
-| [Zombie](Zombie) | walk, fight with bare hands | use items, open chests, build, pick things up (each one your server can allow) | a tinted body with a glow |
+| [Zombie](Zombie) | walk, fight with bare hands, throw stones, crawl | use items, open chests, build, pick things up (each one your server can allow) | a drifter (or, on some servers, a tinted body with a glow) |
 | [Exile](Exile) (normal player) | play normally | leave your place; anything else your server forbids (by default nothing) | a normal player |
 | [Ban](Ban) | nothing: you are kicked | join the server | nothing |
 

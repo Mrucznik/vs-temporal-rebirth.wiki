@@ -67,14 +67,14 @@ If a ritual or an admin revives a player **while the player is offline**, the mo
 |---|---|---|---|---|
 | `Ghost` | spectator, **no** pass-through | flies | none | a wisp. A player who holds a temporal gear also sees an echo (`Ghost.Visible`). |
 | `Spectator` | spectator, pass-through blocks | flies through walls | none | no |
-| `Zombie` | survival | walks | limited by `Zombie.Can...`; by default only bare-handed attacks | tinted body and glow (`Zombie.Glow`) |
+| `Zombie` | survival | walks | limited by `Zombie.Can...`; by default bare-handed attacks and thrown stones | a drifter by default (`Zombie.Look`) |
 | `Player` | survival | walks | full, unless `Exile.Can...` limits it (in a zone: also as `Place.Access` says) | as a normal player |
 | `Ban` | none, the player is kicked | cannot join | none | no |
 
 <!-- settings: OutOfLives -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Drifter: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 <!-- /settings -->
 
 Each form has a message: `Messages.Ghost`, `Messages.Spectator`, `Messages.Zombie`, `Messages.Player`, `Messages.Ban`. See [Messages and Translations](Messages-and-Translations).
@@ -96,7 +96,7 @@ Each player's computer draws the wisp and the echo. If the echo shader does not 
 <!-- settings: OutOfLives, Ghost.Visible -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Drifter: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 | `Ghost.Visible` | `Nobody`, `Wisp`, `WispAndEcho` | `WispAndEcho` | — |
 <!-- /settings -->
 
@@ -113,19 +113,22 @@ Six switches decide what a zombie may still do:
 | `...CanPickUp` | pick up items from the ground |
 | `...CanHit` | hit players or creatures. With items allowed this also stops weapons. |
 
-By default a zombie has every switch off except `Zombie.CanHit`: it fights bare-handed and nothing else. An attack with an item in the hand is refused when items are not allowed. The player's own game does not even swing what the server would refuse, and shows a message. `Zombie.Glow` tints the body and adds a glow. In a zone, `Place.Access` can allow use or building, but the form's limits still apply.
+By default a zombie has every switch off except `Zombie.CanHit`: it fights bare-handed and nothing else. An attack with an item in the hand is refused when items are not allowed. The player's own game does not even swing what the server would refuse, and shows a message. `Zombie.Look` picks the body: `Drifter` (the game's surface drifter; sneaking crawls), `Zombie` (the player's own body tinted pale green, with a glow) or `Normal`. `Zombie.CanThrow`: holding the right button for a moment with an empty hand throws a stone like a drifter (1 damage, once every 3 seconds; the stone is gone a second after it lands and cannot be picked up). `Zombie.Unstable`: the player sees the world as at zero temporal stability, but loses no health to it and draws no drifters closer. `Zombie.DriftersIgnore`: hostile drifters do not attack it, and do not flee from it by day either. In a zone, `Place.Access` can allow use or building, but the form's limits still apply.
 
-<!-- settings: OutOfLives, Zombie.*, Zombie.Glow -->
+<!-- settings: OutOfLives, Zombie.* -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Drifter: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 | `Zombie.CanUseItems` | `true`, `false` | `false` | — |
 | `Zombie.CanBuild` | `true`, `false` | `false` | — |
 | `Zombie.CanUseBlocks` | `true`, `false` | `false` | — |
 | `Zombie.CanTouchCreatures` | `true`, `false` | `false` | — |
 | `Zombie.CanPickUp` | `true`, `false` | `false` | — |
 | `Zombie.CanHit` | `true`, `false` | `true` | — |
-| `Zombie.Glow` | `true`, `false` | `true` | — |
+| `Zombie.Look` | `Drifter`, `Zombie`, `Normal` | `Drifter` | Drifter: `Drifter` |
+| `Zombie.CanThrow` | `true`, `false` | `true` | — |
+| `Zombie.Unstable` | `true`, `false` | `true` | — |
+| `Zombie.DriftersIgnore` | `true`, `false` | `true` | — |
 <!-- /settings -->
 
 A death as a zombie or as a normal player costs no life and does not end the penalty. The mod gives the same form again. If the death occurs within 60 seconds after the player was put at the place and `Place.At` is `Body`, the mod moves the player to the spawn point. For 5 seconds after the player rises, nothing can hurt the player. The mod gives no protection after the return. `Return.DieAtEnd` makes a zombie or a normal player die just before the time ends.
@@ -139,7 +142,7 @@ A ritual can lift a ban if `Ritual.CanLiftBan` is on and `Ritual.Where` is `Rift
 <!-- settings: OutOfLives, Ritual.CanLiftBan, Messages.Ban -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Drifter: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 | `Ritual.CanLiftBan` | `true`, `false` | `true` | — |
 | `Messages.Ban` | text, up to 300 characters | `""` (the mod's own text) | — |
 <!-- /settings -->
@@ -153,7 +156,7 @@ The mod makes the player a survival player and moves the player to the place. By
 <!-- settings: OutOfLives, Exile.*, Place.Access, Return.DieAtEnd -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Undead: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
+| `OutOfLives` | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | Drifter: `Zombie`; Exile: `Player`; Timeout: `Ban`; Hardcore: `Ban` |
 | `Exile.CanUseItems` | `true`, `false` | `true` | — |
 | `Exile.CanBuild` | `true`, `false` | `true` | — |
 | `Exile.CanUseBlocks` | `true`, `false` | `true` | — |
@@ -186,7 +189,7 @@ The barrier is the boundary of the place. The player's own client stops the play
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
 | `Place.At` | `Body`, `Spawn`, `Fixed`, `Zone` | `Body` | Exile: `Fixed` |
-| `Place.Radius` | whole number 0…10000; `0` = no limit | `24` | Undead: `0`; Exile: `128`; DontStarve: `0` |
+| `Place.Radius` | whole number 0…10000; `0` = no limit | `24` | Drifter: `0`; Exile: `128`; DontStarve: `0` |
 <!-- /settings -->
 
 ![Setting the start place](images/W12.gif)
@@ -264,7 +267,7 @@ With `Time.ShowTimer` on, a player in the form Ghost, Spectator, Zombie or Playe
 <!-- settings: Time.Duration, Time.ShowTimer -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `Time.Duration` | `"12h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | Rift: `forever`; Exile: `24h`; Timeout: `24h`; DontStarve: `forever`; Hardcore: `7d` |
+| `Time.Duration` | `"12h"`, `"0.5h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | Rift: `forever`; Drifter: `0.5h`; Exile: `24h`; Timeout: `24h`; DontStarve: `forever`; Hardcore: `7d` |
 | `Time.ShowTimer` | `true`, `false` | `true` | — |
 <!-- /settings -->
 
@@ -280,7 +283,7 @@ The return starts when the time ends, when an admin runs `/rebirth revive`, or w
 <!-- settings: Return.At, Return.Lives, Return.DieAtEnd, Return.HealthPercent, Return.SatietyPercent -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `Return.At` | `Spawn`, `Body`, `Fixed` | `Spawn` | Undead: `Spawn` |
+| `Return.At` | `Spawn`, `Body`, `Fixed` | `Spawn` | Drifter: `Spawn` |
 | `Return.Lives` | whole number -1…100 (not 0); `-1` = starting lives | `1` | Exile: `-1` |
 | `Return.DieAtEnd` | `true`, `false` | `false` | Exile: `true` |
 | `Return.HealthPercent` | whole number -1…100 (not 0); `-1` = as in the game | `-1` | — |
@@ -323,14 +326,14 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 <!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan, Ritual.HealthCost, Ritual.HealthMin, Ritual.SelfAtRift -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
-| `Ritual.Where` | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | Rift: `Rift`; Undead: `NearPlayer`; Exile: `Disabled`; Timeout: `Rift`; DontStarve: `Rift`; Hardcore: `Disabled` |
+| `Ritual.Where` | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | Rift: `Rift`; Drifter: `NearPlayer`; Exile: `Disabled`; Timeout: `Rift`; DontStarve: `Rift`; Hardcore: `Disabled` |
 | `Ritual.Range` | whole number 1…256 | `8` | — |
-| `Ritual.ReviveAt` | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Rift: `Caster`; Undead: `InPlace`; Timeout: `Caster`; DontStarve: `InPlace` |
+| `Ritual.ReviveAt` | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Rift: `Caster`; Drifter: `InPlace`; Timeout: `Caster`; DontStarve: `InPlace` |
 | `Ritual.CooldownHours` | number 0…8760; `0` = no break | `0` | — |
 | `Ritual.CanLiftBan` | `true`, `false` | `true` | — |
-| `Ritual.HealthCost` | whole number 0…50; `0` = off | `0` | DontStarve: `2` |
+| `Ritual.HealthCost` | whole number 0…50; `0` = off | `0` | Drifter: `2`; DontStarve: `2` |
 | `Ritual.HealthMin` | whole number 1…50 | `5` | — |
-| `Ritual.SelfAtRift` | `true`, `false` | `false` | DontStarve: `true` |
+| `Ritual.SelfAtRift` | `true`, `false` | `false` | Drifter: `true`; DontStarve: `true` |
 <!-- /settings -->
 
 ## Other rules

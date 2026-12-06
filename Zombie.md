@@ -1,13 +1,16 @@
 # Zombie
 
-A zombie walks around, but with limits.
+A zombie walks around, but with limits. By default it looks like a drifter.
 
-![A zombie: glow, failing to open a chest](images/W8.gif)
+![A zombie failing to open a chest](images/W8.gif)
 
 ## What you can do
 
 - Walk and take damage.
 - Attack with bare hands, if your server allows hitting (it does by default).
+- Throw stones: hold the right mouse button for a moment with an empty hand. One stone every 3 seconds, 1 damage. Stones do not stay on the ground.
+- Crawl: sneak, and the drifter crawls on the ground.
+- Walk among drifters: they take you for one of their own and do not attack (if your server keeps this on).
 
 ## What you cannot do
 
@@ -24,7 +27,9 @@ Your server can allow each of these separately, and can also forbid hitting. If 
 
 ## What other players see
 
-By default you have a tinted body and a glow. All players see it.
+By default you look like a surface drifter. All players see it. Some servers give zombies a tinted body and a glow instead, or no mark at all.
+
+You see the world as at the lowest temporal stability: the glitches, the fog, the sounds. It does you no harm and does not draw drifters to you.
 
 ## Other rules
 

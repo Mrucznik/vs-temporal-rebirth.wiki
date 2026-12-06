@@ -67,10 +67,10 @@ Some servers set a break. You cannot bring back the same player again until the 
 
 ## Rifts take health and give it back
 
-Some servers (the `DontStarve` preset, or the settings below) let rifts do more:
+Some servers (the `DontStarve` and `Drifter` presets, or the settings below) let rifts do more:
 
 - **Without a gear:** stand at an active rift that your friend's ghost is at too, and hold the right mouse button with an empty hand (or anything but a gear). A line under the crosshair tells you when you can. Your friend comes back, but loses a piece of **maximum health for good**: 2 by default. You lose nothing.
-- **Alone:** a ghost that flies into an active rift and stays there for 5 seconds comes back to life by itself. A bar shows how far it is. It costs the same health.
+- **Alone:** a ghost that flies into an active rift and stays there for 5 seconds, or a zombie that walks into one, comes back to life by itself. A bar shows how far it is. It costs the same health.
 - **The limit:** a revival for health must leave some maximum health (5 by default). A player with less comes back only by a ritual with a gear.
 - **Buying it back:** hold a temporal gear at an active rift when nobody is waiting there. The hint says "Offer the gear to the rift (+2 health)". The rift takes the gear and gives back as much health as one revival took.
 
