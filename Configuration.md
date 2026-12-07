@@ -47,6 +47,11 @@ The configurator is a static web page. It creates a file or a command for you. P
 
 `/rebirth import <code>` applies a code from the configurator. The code describes the **complete** settings: the preset and the differences from it. Settings that the code does not contain return to their defaults, also Lives and Messages. The exception is the `Admin.*` switches: a code never changes them. The answer lists each changed setting (`Key: old → new`), names the `.bak` file with the previous settings, and lists everything that the mod could not read. If nothing changes, the answer says so. The command needs `Admin.AllowEdit` and the privilege `temporalrebirth.edit`.
 
+Game chat and the server console take about 1000 characters a line. When the settings with many custom messages do not fit,
+the configurator gives several commands instead of one: one with the settings and one or more with messages. Paste them all,
+in any order. Each code says what it holds: the settings' code leaves the messages as they are, a messages' code changes
+only the messages in it, and the answer names them. Together they set the same as one long code would.
+
 ## Full reference
 
 The mod's schema (`docs/configurator/schema.js`) generates this reference. It matches the version of the mod. You can change a setting marked "File only" only in the file, not with `/rebirth config`.
