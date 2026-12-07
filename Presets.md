@@ -10,8 +10,8 @@ A preset is a set of values for all settings of the penalty: the form, the place
 |---|---|---|---|---|
 | `Ghost` | The default | Ghost at the place of death | until 06:00 the next day | next to the ghost; the player rises where the ghost is |
 | `Rift` | For a team | Ghost at the place of death | until someone performs a ritual | at rifts; the player appears next to the caster |
-| `Drifter` | The player keeps playing as a drifter | Zombie that looks like a drifter, no distance limit | half an hour | next to the drifter, revives it on the spot; alone in a rift for health |
-| `Exile` | The player is sent to a set place | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then the player dies and returns with all lives | off |
+| `Drifter` | The player keeps playing as a drifter | Drifter, no distance limit | half an hour | next to the drifter, revives it on the spot; alone in a rift for health |
+| `Afterlife` | The player waits in a place built for the dead | Normal player at the marked `start` place, up to 128 blocks from it | 24 h, then the player dies and returns with all lives | off |
 | `Timeout` | A short ban | Banned | 24 h | at rifts, lifts the ban |
 | `DontStarve` | As in Don't Starve | Ghost, free to fly anywhere | until it comes back at a rift | at rifts, also without a gear for health; the ghost can also come back alone at a rift |
 | `Hardcore` | A long ban | Banned | 7 days | off |
@@ -21,20 +21,20 @@ A preset is a set of values for all settings of the penalty: the form, the place
 Values in **bold** are set by the preset. The other values are the defaults.
 
 <!-- preset-table -->
-| Setting | Ghost | Rift | Drifter | Exile | Timeout | DontStarve | Hardcore |
+| Setting | Ghost | Rift | Drifter | Afterlife | Timeout | DontStarve | Hardcore |
 |---|---|---|---|---|---|---|---|
-| `OutOfLives` | Ghost | Ghost | **Zombie** | **Player** | **Ban** | Ghost | **Ban** |
+| `OutOfLives` | Ghost | Ghost | **Drifter** | **Exile** | **Ban** | Ghost | **Ban** |
 | `Ghost.Visible` | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho | WispAndEcho |
-| `Zombie.Look` | Drifter | Drifter | **Drifter** | Drifter | Drifter | Drifter | Drifter |
-| `Zombie.CanUseItems` | false | false | false | false | false | false | false |
-| `Zombie.CanBuild` | false | false | false | false | false | false | false |
-| `Zombie.CanUseBlocks` | false | false | false | false | false | false | false |
-| `Zombie.CanTouchCreatures` | false | false | false | false | false | false | false |
-| `Zombie.CanPickUp` | false | false | false | false | false | false | false |
-| `Zombie.CanHit` | true | true | true | true | true | true | true |
-| `Zombie.CanThrow` | true | true | true | true | true | true | true |
-| `Zombie.Unstable` | true | true | true | true | true | true | true |
-| `Zombie.DriftersIgnore` | true | true | true | true | true | true | true |
+| `Drifter.Look` | Drifter | Drifter | **Drifter** | Drifter | Drifter | Drifter | Drifter |
+| `Drifter.CanUseItems` | false | false | false | false | false | false | false |
+| `Drifter.CanBuild` | false | false | false | false | false | false | false |
+| `Drifter.CanUseBlocks` | false | false | false | false | false | false | false |
+| `Drifter.CanTouchCreatures` | false | false | false | false | false | false | false |
+| `Drifter.CanPickUp` | false | false | false | false | false | false | false |
+| `Drifter.CanHit` | true | true | true | true | true | true | true |
+| `Drifter.CanThrow` | true | true | true | true | true | true | true |
+| `Drifter.Unstable` | true | true | true | true | true | true | true |
+| `Drifter.DriftersIgnore` | true | true | true | true | true | true | true |
 | `Exile.CanUseItems` | true | true | true | true | true | true | true |
 | `Exile.CanBuild` | true | true | true | true | true | true | true |
 | `Exile.CanUseBlocks` | true | true | true | true | true | true | true |
@@ -72,7 +72,7 @@ Values in **bold** are set by the preset. The other values are the defaults.
 
 - [Ghost](Ghost): `Ghost`, `Rift`, `DontStarve`
 - [Drifter](Drifter): `Drifter`
-- [Exile](Exile): `Exile`
+- [Exile](Exile): `Afterlife`
 - [Ban](Ban): `Timeout`, `Hardcore`
 
 ## Which preset to use

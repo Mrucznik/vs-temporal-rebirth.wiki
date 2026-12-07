@@ -69,33 +69,33 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Zombie`: Zombie (Walks the world, with restrictions. Looks like a drifter by default)<br>`Player`: Normal player (Plays on. The place, the time and any limits you switch on hold them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Zombie`, `Player`, `Ban` | `Ghost` | always |
+| `OutOfLives` | What a player becomes after losing the last life.<br>`Ghost`: Ghost (Flies and watches but touches nothing. Cannot pass through walls)<br>`Spectator`: Spectator (Like a ghost, but passes through walls (the game's spectator mode))<br>`Drifter`: Drifter (Walks the world in a drifter's body, with restrictions. The look can be changed below)<br>`Exile`: Exile (Plays on. The place, the time and any limits you switch on hold them)<br>`Ban`: Ban (Cannot join the server) | `Ghost`, `Spectator`, `Drifter`, `Exile`, `Ban` | `Ghost` | always |
 | `Ghost.Visible` | How others see it.<br>`Nobody`: Not at all<br>`Wisp`: Wisp (A floating ball of light. You cannot tell who it is)<br>`WispAndEcho`: Wisp and echo (A wisp, and for a player holding a temporal gear: a rippling silhouette with a name) | `Nobody`, `Wisp`, `WispAndEcho` | `WispAndEcho` | OutOfLives is Ghost |
-| `Zombie.Look` | What it looks like.<br>`Drifter`: Drifter (The game's drifter body. When sneaking it crawls like one)<br>`Zombie`: Zombie (Its own body, tinted pale green, with a faint glow)<br>`Normal`: Normal player (Nothing sets it apart) | `Drifter`, `Zombie`, `Normal` | `Drifter` | OutOfLives is Zombie |
-| `Zombie.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `false` | OutOfLives is Zombie |
-| `Zombie.CanBuild` | Can place and break blocks. | `true`, `false` | `false` | OutOfLives is Zombie |
-| `Zombie.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `false` | OutOfLives is Zombie |
-| `Zombie.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `false` | OutOfLives is Zombie |
-| `Zombie.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `false` | OutOfLives is Zombie |
-| `Zombie.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Zombie.CanThrow` | Can throw stones. Gets stones of the rock where it died, one every 3 seconds, up to 5 at once, and throws them as any player does. Thrown ones do not stay on the ground; they are gone after the return. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Zombie.Unstable` | Temporal stability at zero. Sees the world as at the lowest stability, but loses no health to it and does not draw drifters. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Zombie.DriftersIgnore` | Drifters do not attack it. Hostile drifters treat it as one of their own. Other creatures attack as usual. | `true`, `false` | `true` | OutOfLives is Zombie |
-| `Exile.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `true` | OutOfLives is Player |
-| `Exile.CanBuild` | Can place and break blocks. | `true`, `false` | `true` | OutOfLives is Player |
-| `Exile.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `true` | OutOfLives is Player |
-| `Exile.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `true` | OutOfLives is Player |
-| `Exile.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `true` | OutOfLives is Player |
-| `Exile.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Player |
+| `Drifter.Look` | What it looks like.<br>`Drifter`: Drifter (The game's drifter body. When sneaking it crawls like one)<br>`Zombie`: Zombie (Its own body, tinted pale green, with a faint glow)<br>`Normal`: Normal player (Nothing sets it apart) | `Drifter`, `Zombie`, `Normal` | `Drifter` | OutOfLives is Drifter |
+| `Drifter.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `false` | OutOfLives is Drifter |
+| `Drifter.CanBuild` | Can place and break blocks. | `true`, `false` | `false` | OutOfLives is Drifter |
+| `Drifter.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `false` | OutOfLives is Drifter |
+| `Drifter.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `false` | OutOfLives is Drifter |
+| `Drifter.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `false` | OutOfLives is Drifter |
+| `Drifter.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Drifter |
+| `Drifter.CanThrow` | Can throw stones. Gets stones of the rock where it died, one every 3 seconds, up to 5 at once, and throws them as any player does. Thrown ones do not stay on the ground; they are gone after the return. | `true`, `false` | `true` | OutOfLives is Drifter |
+| `Drifter.Unstable` | Temporal stability at zero. Sees the world as at the lowest stability, but loses no health to it and does not draw drifters. | `true`, `false` | `true` | OutOfLives is Drifter |
+| `Drifter.DriftersIgnore` | Drifters do not attack it. Hostile drifters treat it as one of their own. Other creatures attack as usual. | `true`, `false` | `true` | OutOfLives is Drifter |
+| `Exile.CanUseItems` | Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed. | `true`, `false` | `true` | OutOfLives is Exile |
+| `Exile.CanBuild` | Can place and break blocks. | `true`, `false` | `true` | OutOfLives is Exile |
+| `Exile.CanUseBlocks` | Can use blocks. Doors, chests, ovens and other blocks that open or are worked. | `true`, `false` | `true` | OutOfLives is Exile |
+| `Exile.CanTouchCreatures` | Can handle animals. Mounting, feeding, milking and other right clicks on a creature. | `true`, `false` | `true` | OutOfLives is Exile |
+| `Exile.CanPickUp` | Can pick up items from the ground. | `true`, `false` | `true` | OutOfLives is Exile |
+| `Exile.CanHit` | Can hit. People and creatures. Whoever cannot use items hits bare-handed. | `true`, `false` | `true` | OutOfLives is Exile |
 
 ### Where they stay
 
 | Key | What it does | Values | Default | Applies when |
 |---|---|---|---|---|
-| `Place.At` | Where the player stays.<br>`Body`: Place of death<br>`Spawn`: Spawn point (Where the player usually respawns)<br>`Fixed`: Marked place (One for everyone, marked in game)<br>`Zone`: Zone (An area made of land claims. The player cannot leave it; others may enter) | `Body`, `Spawn`, `Fixed`, `Zone` | `Body` | OutOfLives is Ghost / Spectator / Zombie / Player |
-| `Place.Radius` | How far they can go (blocks). Not used by Zone.<br>`0` = no limit. | whole number 0…10000; `0` = no limit | `24` | OutOfLives is Ghost / Spectator / Zombie / Player; Place.At is Body / Spawn / Fixed |
-| `Place.Group` | Group whose claims form the zone. One word. The player does not have to belong to it. Only for Zone. | one word, up to 40 characters | `afterlife` | OutOfLives is Ghost / Spectator / Zombie / Player; Place.At is Zone |
-| `Place.Access` | What they may do in the zone. Only for Zone. The form's limits still apply.<br>`Traverse`: Only be there<br>`Use`: Use things (Doors, chests and other blocks, no building)<br>`All`: Build and break | `Traverse`, `Use`, `All` | `All` | OutOfLives is Zombie / Player; Place.At is Zone |
+| `Place.At` | Where the player stays.<br>`Body`: Place of death<br>`Spawn`: Spawn point (Where the player usually respawns)<br>`Fixed`: Marked place (One for everyone, marked in game)<br>`Zone`: Zone (An area made of land claims. The player cannot leave it; others may enter) | `Body`, `Spawn`, `Fixed`, `Zone` | `Body` | OutOfLives is Ghost / Spectator / Drifter / Exile |
+| `Place.Radius` | How far they can go (blocks). Not used by Zone.<br>`0` = no limit. | whole number 0…10000; `0` = no limit | `24` | OutOfLives is Ghost / Spectator / Drifter / Exile; Place.At is Body / Spawn / Fixed |
+| `Place.Group` | Group whose claims form the zone. One word. The player does not have to belong to it. Only for Zone. | one word, up to 40 characters | `afterlife` | OutOfLives is Ghost / Spectator / Drifter / Exile; Place.At is Zone |
+| `Place.Access` | What they may do in the zone. Only for Zone. The form's limits still apply.<br>`Traverse`: Only be there<br>`Use`: Use things (Doors, chests and other blocks, no building)<br>`All`: Build and break | `Traverse`, `Use`, `All` | `All` | OutOfLives is Drifter / Player; Place.At is Zone |
 
 ### For how long
 
@@ -103,7 +103,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 |---|---|---|---|---|
 | `Time.Duration` | For how long. Real time, not game time. For example "12h", "7d", "next day 06:00" or "forever". | `"12h"`, `"0.5h"`, `"7d"`, `"next day 06:00"`, `"forever"` | `next day 06:00` | always |
 | `Time.Offline` | Time runs offline. Off: only time spent in the game counts, so nobody can wait it out away from the server. With a ban the time always runs. | `true`, `false` | `true` | not with `forever` or a ban |
-| `Time.ShowTimer` | Timer on screen. The player always sees at the top of the screen how long until they return. | `true`, `false` | `true` | OutOfLives is Ghost / Spectator / Zombie / Player; Time.Duration is not forever |
+| `Time.ShowTimer` | Timer on screen. The player always sees at the top of the screen how long until they return. | `true`, `false` | `true` | OutOfLives is Ghost / Spectator / Drifter / Exile; Time.Duration is not forever |
 
 ### Return
 
@@ -111,7 +111,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 |---|---|---|---|---|
 | `Return.At` | Where they come back. When the time is up or an admin brings them back.<br>`Spawn`: Spawn point<br>`Body`: Place of death<br>`Fixed`: Marked place (One for everyone, marked in game) | `Spawn`, `Body`, `Fixed` | `Spawn` | always |
 | `Return.Lives` | With how many lives.<br>`-1` = starting lives. | whole number -1…100 (not 0); `-1` = starting lives | `1` | always |
-| `Return.DieAtEnd` | Dies just before returning. Items drop by the world's rules, but this death costs no life. Without it they return with everything they have. | `true`, `false` | `false` | OutOfLives is Zombie / Player; Time.Duration is not forever |
+| `Return.DieAtEnd` | Dies just before returning. Items drop by the world's rules, but this death costs no life. Without it they return with everything they have. | `true`, `false` | `false` | OutOfLives is Drifter / Player; Time.Duration is not forever |
 | `Return.HealthPercent` | Health on return (%).<br>`-1` = as in the game. Full health. | whole number -1…100 (not 0); `-1` = as in the game | `-1` | always |
 | `Return.SatietyPercent` | Satiety on return (%).<br>`-1` = as in the game. The game leaves 50%. | whole number -1…100; `-1` = as in the game | `-1` | always |
 
@@ -126,7 +126,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Ritual.CanLiftBan` | The ritual lifts a ban. | `true`, `false` | `true` | OutOfLives is Ban; Ritual.Where is Rift / FixedPlace / Anywhere |
 | `Ritual.HealthCost` | Revival at a rift for health (bars). At an active rift that a ghost is at too, a living player holds the right button without a gear. The revived player loses this much maximum health for good. A gear offered to a rift gives the same back. The ritual with a gear still works, at no cost in health.<br>`0` = off. | whole number 0…50; `0` = off | `0` | always |
 | `Ritual.HealthMin` | Least health that must remain (bars). Whom a revival would push below this comes back only by a ritual with a gear. | whole number 1…50 | `5` | always |
-| `Ritual.SelfAtRift` | Can come back alone at a rift. A ghost that hangs in an active rift for a few seconds, or a zombie that stands in one, comes back to life next to it. It pays in health like a revival for health (when that is off, for free). | `true`, `false` | `false` | always |
+| `Ritual.SelfAtRift` | Can come back alone at a rift. A ghost that hangs in an active rift for a few seconds, or a drifter that stands in one, comes back to life next to it. It pays in health like a revival for health (when that is off, for free). | `true`, `false` | `false` | always |
 
 ### Administration
 
@@ -144,8 +144,8 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Messages.Ban` | `{time}` `{player}` | You are out of lives. You can return: {time}. |
 | `Messages.Ghost` | `{player}` | Your last life is spent. You linger as a ghost, watching the world you left. |
 | `Messages.Spectator` | `{player}` | Your last life is spent. All you can do now is watch. |
-| `Messages.Zombie` | `{player}` | Your last life is spent, yet the body keeps walking. |
-| `Messages.Player` | `{player}` | Your last life is spent. For a while, this is where you stay. |
+| `Messages.Drifter` | `{player}` | Your last life is spent, yet the body keeps walking. |
+| `Messages.Exile` | `{player}` | Your last life is spent. For a while, this is where you stay. |
 | `Messages.ReturnAt` | `{time}` | You will return to life: {time}. |
 | `Messages.NoReturn` | — | Time will not set you free. |
 | `Messages.TooFar` | — | Something holds you here. You cannot go any farther. |

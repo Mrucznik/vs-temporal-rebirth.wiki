@@ -40,7 +40,7 @@ The mod is built for Vintage Story **1.22.7**. It changes some places in the gam
 | respawn check | The mod switches the whole mechanic **off**. Lives work as unlimited. This prevents a half-working state. |
 | join check | Bans do not work. The server disconnects banned players, but they can join again. |
 | temporal gear | Gears give no lives. Rituals do not work. |
-| pickup limit of zombies and exiles, protection after rising | These two functions stop working. |
+| pickup limit of drifters and exiles, protection after rising | These two functions stop working. |
 
 If the log shows "Lives, ghosts and rituals are DISABLED", the mod needs an update for that game version.
 

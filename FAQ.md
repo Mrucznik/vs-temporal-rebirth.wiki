@@ -68,7 +68,7 @@ Yes, with `Ritual.ReviveAt = Caster`, which the `Rift` and `Timeout` presets use
 Yes. `Lives.Max` limits only gears. `/rebirth setlives` and `Return.Lives` can give more lives.
 
 **To hold players on the server, what can I do?**
-Players can wait out a penalty by logging out. Use a place with a barrier and the `Player` form, or use a ban.
+Players can wait out a penalty by logging out. Use a place with a barrier and the `Exile` form, or use a ban.
 
 **Where do I report a bug or ask for a feature?**
 Use the [GitHub issues](https://github.com/Mrucznik/vs-temporal-rebirth/issues).

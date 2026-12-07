@@ -38,7 +38,7 @@ At the first start the server writes `ModConfig/temporalrebirth.json` in its dat
 |---|---|
 | The player waits as a ghost. Friends can shorten the wait. | `Ghost` (default) or `Rift` |
 | The player keeps playing, with limits. | `Drifter` |
-| The player is sent to a set place for a time. | `Exile` |
+| The player waits for a time in a place built for the dead. | `Afterlife` |
 | The player cannot join the server for a time. | `Timeout` or `Hardcore` |
 
 Details and a comparison table: [Presets](Presets).

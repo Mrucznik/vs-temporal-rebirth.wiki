@@ -1,6 +1,6 @@
 # Drifter
 
-After your last life you walk the world in a drifter's body, with limits. In the settings this form is called `Zombie`; a server can give it a tinted zombie body instead of the drifter (`Zombie.Look`).
+After your last life you walk the world in a drifter's body, with limits. In the settings this form is `Drifter`; a server can give it a tinted zombie body instead (`Drifter.Look`).
 
 ## What you can do
 
@@ -44,4 +44,4 @@ See [Coming back](Coming-Back). Friends can bring you back sooner with a [ritual
 
 ## For admins
 
-Settings for drifters (the `Zombie` form): [Settings Guide](Settings-Guide#zombie).
+Settings for drifters (the `Drifter` form): [Settings Guide](Settings-Guide#drifter).

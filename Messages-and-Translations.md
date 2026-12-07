@@ -22,8 +22,8 @@ A placeholder is a name in braces, for example `{time}`. The mod checks placehol
 | `Messages.Ban` | `{time}` `{player}` | You are out of lives. You can return: {time}. |
 | `Messages.Ghost` | `{player}` | Your last life is spent. You linger as a ghost, watching the world you left. |
 | `Messages.Spectator` | `{player}` | Your last life is spent. All you can do now is watch. |
-| `Messages.Zombie` | `{player}` | Your last life is spent, yet the body keeps walking. |
-| `Messages.Player` | `{player}` | Your last life is spent. For a while, this is where you stay. |
+| `Messages.Drifter` | `{player}` | Your last life is spent, yet the body keeps walking. |
+| `Messages.Exile` | `{player}` | Your last life is spent. For a while, this is where you stay. |
 | `Messages.ReturnAt` | `{time}` | You will return to life: {time}. |
 | `Messages.NoReturn` | none | Time will not set you free. |
 | `Messages.TooFar` | none | Something holds you here. You cannot go any farther. |
@@ -44,7 +44,7 @@ A placeholder is a name in braces, for example `{time}`. The mod checks placehol
 
 The configurator groups the messages:
 
-- Loss of all lives: `Ban`, `Ghost`, `Spectator`, `Zombie`, `Player`, `ReturnAt`, `NoReturn`, `TooFar`, `Timer`.
+- Loss of all lives: `Ban`, `Ghost`, `Spectator`, `Drifter`, `Exile`, `ReturnAt`, `NoReturn`, `TooFar`, `Timer`.
 - Return: `Returned`, `RevivedRitual`, `RevivedAdmin`.
 - Ritual: `RitualDone`, `RitualNobody`, `RitualChoose`, `RitualCooldown`.
 - Lives: `GearLives`, `LivesFull`.
