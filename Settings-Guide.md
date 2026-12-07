@@ -174,7 +174,7 @@ The place is the area where a player out of lives must stay. `Place.*` applies t
 
 | Value | Start place |
 |---|---|
-| `Body` | The place of death. The mod lifts a ghost out of blocks. The mod puts a walking player on safe ground nearby. If there is none (sea, lava), the player goes to the spawn point. |
+| `Body` | The place of death. The mod lifts a ghost out of blocks. The mod puts a walking player on safe ground nearby. If there is none (sea, lava), the player goes to the spawn point. A walking player who dies again within 15 seconds of getting up also goes to the spawn point: the place counts as deadly, and the player's place moves there. |
 | `Spawn` | The spawn point of the player. |
 | `Fixed` | The place that an admin marks with `/rebirth point set start`. It is the same for all players. If no place is marked, the server log shows a message and the player stays where the player died. |
 | `Zone` | An area made of land claims. See below. |

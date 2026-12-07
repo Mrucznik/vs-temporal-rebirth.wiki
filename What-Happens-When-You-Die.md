@@ -22,7 +22,7 @@ The server sets the world's `playerlives`: the number of lives that everyone has
 - **If the time ended while you were away:** your return starts when you log in.
 - **If you are banned:** you cannot join until the time ends. After that you can join, and you return at once.
 - **If a friend or an admin brought you back while you were offline:** you return when you log in.
-- **If you die as a drifter or an exile in the first 60 seconds:** the game may move you to your spawn point. This only happens when your place is the place where you died. The place is dangerous.
+- **If you die again within 15 seconds of getting up as a drifter or an exile:** the mod takes the place for deadly (lava, a fall, a monster's den) and moves you to your spawn point. Your place then stays around the spawn point. This only happens when your place is the place where you died (`Place.At` = `Body`). A later death leaves you where you were.
 - **If your place is in the sea or in lava:** the game puts you at your spawn point.
 
 ## More
