@@ -56,10 +56,12 @@ Values in **bold** are set by the preset. The other values are the defaults.
 | `Ritual.ReviveAt` | InPlace | **Caster** | **InPlace** | InPlace | **Caster** | **InPlace** | InPlace |
 | `Ritual.CooldownHours` | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `Ritual.CanLiftBan` | true | true | true | true | true | true | true |
+| `Ritual.NeedsGear` | true | true | true | true | true | true | true |
 | `Ritual.HealthCost` | 0 | 0 | **2** | 0 | 0 | **2** | 0 |
-| `Ritual.ByHand` | true | true | true | true | true | **false** | true |
+| `Ritual.GearPaysHealth` | false | false | false | false | false | false | false |
 | `Ritual.HealthMin` | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
-| `Ritual.SelfAtRift` | false | false | **true** | false | false | **true** | false |
+| `Ritual.Self` | Disabled | Disabled | **Rift** | Disabled | Disabled | **Rift** | Disabled |
+| `Ritual.Offer` | Rift | Rift | Rift | Rift | Rift | Rift | Rift |
 <!-- /preset-table -->
 
 ## Using a preset

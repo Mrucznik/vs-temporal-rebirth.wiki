@@ -18,7 +18,7 @@ All commands start with `/rebirth`. A player needs the `chat` privilege, which e
 | `/rebirth config <setting>` | any player | Shows one setting. |
 | `/rebirth config <setting> <value>` | `Admin.AllowEdit` + `temporalrebirth.edit` | Changes one setting and writes the file. A boolean accepts `true/false`, `on/off`, `yes/no` and `1/0`. `""` resets a message to the text of the mod. The `Admin.*` settings can be changed only in the file. |
 | `/rebirth import <code>` | `Admin.AllowEdit` + `temporalrebirth.edit` | Applies a code from the [configurator](Configuration#rebirth-import) and lists the changes. |
-| `/rebirth point set <start\|return\|ritual>` | `Admin.AllowPoints` + `temporalrebirth.points` | Marks the place where you stand. A player must run it. The console cannot. |
+| `/rebirth point set <start\|return\|ritual\|self\|offer>` | `Admin.AllowPoints` + `temporalrebirth.points` | Marks the place where you stand. A player must run it. The console cannot. |
 | `/rebirth point clear <start\|return\|ritual>` | `Admin.AllowPoints` + `temporalrebirth.points` | Removes a marked place. |
 | `/rebirth point show` | any player | Shows the three marked places. |
 

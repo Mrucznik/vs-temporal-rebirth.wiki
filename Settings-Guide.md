@@ -195,15 +195,17 @@ The barrier is the boundary of the place. The player's own client stops the play
 
 An admin marks places with these commands:
 
-- `/rebirth point set <start|return|ritual>` marks the place where you stand. A player must run it. The console cannot.
+- `/rebirth point set <start|return|ritual|self|offer>` marks the place where you stand. A player must run it. The console cannot.
 - `/rebirth point clear <name>` removes a marked place.
-- `/rebirth point show` lists all three marked places.
+- `/rebirth point show` lists the marked places; a rite place that is not marked shows the one it uses.
 
 | Marked place | Used by |
 |---|---|
 | `start` | `Place.At = Fixed`. In a `Zone`, it is the preferred start place. |
 | `return` | `Return.At = Fixed` |
 | `ritual` | `Ritual.Where = FixedPlace` |
+| `self` | `Ritual.Self = FixedPlace` (unmarked: uses `ritual`, then `offer`) |
+| `offer` | `Ritual.Offer = FixedPlace` (unmarked: uses `ritual`, then `self`) |
 
 Setting and clearing need the `Admin.AllowPoints` switch and the `temporalrebirth.points` privilege. See [Commands and Permissions](Commands-and-Permissions). If a setting needs a marked place that does not exist, the answer to `/rebirth preset`, `config` or `import` says so.
 
@@ -312,15 +314,18 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 - Candidates are players who are out of lives and online, and banned players (also offline) if `Ritual.CanLiftBan` is on.
 - `Ritual.ReviveAt` sets where the revived player appears: `Caster` (two blocks from the caster, in the direction of the block that the caster used the gear on; on free ground, never inside the caster), `InPlace` (where the player is now, at the nearest safe point on the ground; no teleport), `Body` (the place of death) or `Spawn` (the spawn point of the player). For a banned or offline player this happens at the next login.
 - `Ritual.CooldownHours` is the break before a ritual can revive **the same player** again. `0` means no break. `Messages.RitualCooldown` shows when the caster can try again. Rituals from before the break was switched on do not count.
-- `Ritual.HealthCost` (`0` = off): at an active rift that the ghost is at too, a living player can bring the ghost back **without a gear** by holding the right mouse button (with an empty hand or anything but a gear). The revived player loses that much **maximum health for good**. A line under the crosshair says when this is possible. `Ritual.ByHand` (on by default) switches this way off without touching the rest; `DontStarve` turns it off. The game keeps the loss like a trait of the character, also after a relog or a restart. A ritual with a gear still works and costs no health.
-- A temporal gear **offered to a rift** gives back as much maximum health as one revival takes, while the player has any to get back and nobody is waiting to be revived there. The gear's hint says "Offer the gear to the rift (+N health)".
-- `Ritual.HealthMin`: a revival for health must leave at least this much maximum health. Whoever would drop below it comes back only by a ritual with a gear.
-- `Ritual.SelfAtRift`: a player out of lives (not banned) who stays in an active rift for 5 seconds comes back to life there, with a progress bar. It costs `Ritual.HealthCost` (free when it is `0`); with too little health left it does not work and the player is told so. It works with every preset; `DontStarve` turns it on.
+- `Ritual.NeedsGear` (on by default): switched off, a living player can also bring someone back **without a gear**, wherever `Ritual.Where` lets a ritual work: hold the right mouse button with an empty hand (or anything but a gear). A line under the crosshair says when this is possible. The gear still works too.
+- `Ritual.HealthCost` (`0` = free): what coming back without a gear costs the revived player, in **maximum health for good**: revived by a bare hand, or coming back alone (`Ritual.Self`). The game keeps the loss like a trait of the character, also after a relog or a restart. Banned players are not in the world to pay, so for them the bare hand works only when it is free.
+- `Ritual.GearPaysHealth` (off by default): a ritual with a gear costs the same health too; the gear is then an extra condition, not a stand-in. Whoever has too little health left still comes back by a gear, for free.
+- `Ritual.HealthMin`: coming back for health must leave at least this much maximum health. Whoever would drop below it comes back only by a ritual with a gear.
+- `Ritual.Self`: a player out of lives (not banned) who stays for 5 seconds in an active rift (`Rift`) or at the marked place (`FixedPlace`) comes back to life there, with a progress bar. It costs `Ritual.HealthCost`; with too little health left it does not work and the player is told so.
+- `Ritual.Offer`: where a temporal gear **gives lost health back**, as much as one return takes, while the player has any to get back and nobody is waiting to be revived there: looking at an active rift (`Rift`, the default), at the marked place (`FixedPlace`), or anywhere (`Anywhere`: the gear opens a choice between health and setting the spawn point), or nowhere (`Disabled`).
+- Marked places for rites: `/rebirth point set ritual`, `self` and `offer`. One that is not marked uses another that is (in that order), so one marked place serves all three; `/rebirth point show` says which.
 - The revived player gets `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent`.
 - Warning: `Caster` works as a teleport to a friend. A friend who is out of lives can be brought to the caster from any place. The `Rift` and `Timeout` presets use it. To prevent this, use `InPlace`, `Body` or `Spawn`, and set a cooldown.
 - Related messages: `Messages.RitualDone`, `Messages.RitualNobody`, `Messages.RitualChoose`, `Messages.RitualCooldown`, `Messages.RevivedRitual`, `Messages.AnnounceRitual`.
 
-<!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan, Ritual.HealthCost, Ritual.HealthMin, Ritual.SelfAtRift -->
+<!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan, Ritual.NeedsGear, Ritual.HealthCost, Ritual.GearPaysHealth, Ritual.HealthMin, Ritual.Self, Ritual.Offer -->
 | Key | Values | Default | Presets that change it |
 |---|---|---|---|
 | `Ritual.Where` | `Disabled`, `Rift`, `NearPlayer`, `FixedPlace`, `Anywhere` | `NearPlayer` | Rift: `Rift`; Drifter: `NearPlayer`; Afterlife: `Disabled`; Timeout: `Rift`; DontStarve: `NearPlayer`; Hardcore: `Disabled` |
@@ -328,10 +333,12 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 | `Ritual.ReviveAt` | `Caster`, `InPlace`, `Body`, `Spawn` | `InPlace` | Rift: `Caster`; Drifter: `InPlace`; Timeout: `Caster`; DontStarve: `InPlace` |
 | `Ritual.CooldownHours` | number 0…8760; `0` = no break | `0` | — |
 | `Ritual.CanLiftBan` | `true`, `false` | `true` | — |
-| `Ritual.HealthCost` | whole number 0…50; `0` = off | `0` | Drifter: `2`; DontStarve: `2` |
-| `Ritual.ByHand` | `true`, `false` | `true` | DontStarve: `false` |
+| `Ritual.NeedsGear` | `true`, `false` | `true` | — |
+| `Ritual.HealthCost` | whole number 0…50; `0` = free | `0` | Drifter: `2`; DontStarve: `2` |
+| `Ritual.GearPaysHealth` | `true`, `false` | `false` | — |
 | `Ritual.HealthMin` | whole number 1…50 | `5` | — |
-| `Ritual.SelfAtRift` | `true`, `false` | `false` | Drifter: `true`; DontStarve: `true` |
+| `Ritual.Self` | `Disabled`, `Rift`, `FixedPlace` | `Disabled` | Drifter: `Rift`; DontStarve: `Rift` |
+| `Ritual.Offer` | `Disabled`, `Rift`, `FixedPlace`, `Anywhere` | `Rift` | — |
 <!-- /settings -->
 
 ## Other rules
