@@ -1,4 +1,3 @@
-# Coming back
 
 This page shows how long you wait, what you see, and how you come back.
 

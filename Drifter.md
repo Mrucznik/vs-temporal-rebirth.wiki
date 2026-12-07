@@ -1,4 +1,3 @@
-# Drifter
 
 After your last life you walk the world in a drifter's body, with limits. In the settings this form is `Drifter`; a server can give it a tinted zombie body instead (`Drifter.Look`).
 

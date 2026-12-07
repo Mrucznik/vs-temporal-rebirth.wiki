@@ -1,4 +1,3 @@
-# Exile
 
 In an exile you keep playing normally, but only in a set place and only for a time. Your server decides if it uses this form.
 

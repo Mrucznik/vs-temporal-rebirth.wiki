@@ -1,4 +1,3 @@
-# Spectator
 
 A spectator is like a ghost, but passes through walls.
 

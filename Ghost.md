@@ -1,4 +1,3 @@
-# Ghost
 
 A ghost flies and watches. A ghost cannot touch anything and cannot pass through walls. Ghost is the default form.
 

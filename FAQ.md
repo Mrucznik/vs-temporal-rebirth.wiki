@@ -1,4 +1,3 @@
-# FAQ
 
 ## For players
 
@@ -42,7 +41,7 @@ One of these is true: your server turned the timer off, the time has no end, or 
 The server sets a place for players who are out of lives. At the edge a barrier stops you. See [What happens when you die](What-Happens-When-You-Die#while-you-wait).
 
 **Why is the end of my health bar purple after I came back?**
-Your server lets rifts bring players back for a piece of their maximum health (the `DontStarve` preset does). The purple part is the health you lost when a friend called you back without a gear or when you came back alone at a rift. Offer a temporal gear to an active rift, looking at the rift, to get it back. See [Rituals](Rituals#rifts-take-health-and-give-it-back).
+Your server lets rifts bring players back for a piece of their maximum health (the `DontStarve` preset does). The purple part is the health you lost when you came back through a rift: alone, or with a friend's help without a gear. Offer a temporal gear to an active rift, looking at the rift, to get it back. See [Rituals](Rituals#rifts-take-health-and-give-it-back).
 
 ## For server admins
 

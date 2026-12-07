@@ -1,4 +1,3 @@
-# Ban
 
 The server removes you from the game. You cannot join until the time runs out or someone lifts the ban.
 

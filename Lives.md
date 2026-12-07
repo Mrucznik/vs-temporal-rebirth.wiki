@@ -1,4 +1,3 @@
-# Lives
 
 You start with the number of lives that your server sets. You can earn more lives with temporal gears. This page shows how.
 

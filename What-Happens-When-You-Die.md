@@ -1,4 +1,3 @@
-# What happens when you die
 
 The server sets the world's `playerlives`: the number of lives that everyone has at the start. This page shows what happens to you from a normal death to your return. Your server can change the details. The pages for [admins](Settings-Guide) list what it can change.
 

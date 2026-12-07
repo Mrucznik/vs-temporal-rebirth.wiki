@@ -1,4 +1,3 @@
-# Configuration
 
 This page is for server admins. Players: see [What happens when you die](What-Happens-When-You-Die).
 
@@ -125,6 +124,7 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 | `Ritual.CooldownHours` | Break before the same player can be revived again (hours).<br>`0` = no break. | number 0…8760; `0` = no break | `0` | Ritual.Where is Rift / NearPlayer / FixedPlace / Anywhere |
 | `Ritual.CanLiftBan` | The ritual lifts a ban. | `true`, `false` | `true` | OutOfLives is Ban; Ritual.Where is Rift / FixedPlace / Anywhere |
 | `Ritual.HealthCost` | Revival at a rift for health (bars). At an active rift that a ghost is at too, a living player holds the right button without a gear. The revived player loses this much maximum health for good. A gear offered to a rift gives the same back. The ritual with a gear still works, at no cost in health.<br>`0` = off. | whole number 0…50; `0` = off | `0` | always |
+| `Ritual.ByHand` | Revival at a rift without a gear. A living player at an active rift that the ghost is at too holds the right button without a gear. The revived pays with health, as above. | `true`, `false` | `true` | Ritual.HealthCost is not 0 |
 | `Ritual.HealthMin` | Least health that must remain (bars). Whom a revival would push below this comes back only by a ritual with a gear. | whole number 1…50 | `5` | always |
 | `Ritual.SelfAtRift` | Can come back alone at a rift. A ghost that hangs in an active rift for a few seconds, or a drifter that stands in one, comes back to life next to it. It pays in health like a revival for health (when that is off, for free). | `true`, `false` | `false` | always |
 

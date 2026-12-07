@@ -1,4 +1,3 @@
-# Afterlife forms
 
 After you lose your last life, you get a form. The form decides what you can do while you wait. Your server picks the form. The default is [Ghost](Ghost).
 
