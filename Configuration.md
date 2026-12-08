@@ -145,25 +145,24 @@ The mod's schema (`docs/configurator/schema.js`) generates this reference. It ma
 |---|---|---|
 | `Messages.Ban` | `{time}` `{player}` | You are out of lives. You can return: {time}. |
 | `Messages.Ghost` | `{player}` | Your last life is spent. You linger as a ghost, watching the world you left. |
-| `Messages.Spectator` | `{player}` | Your last life is spent. All you can do now is watch. |
-| `Messages.Drifter` | `{player}` | Your last life is spent, yet the body keeps walking. |
-| `Messages.Exile` | `{player}` | Your last life is spent. For a while, this is where you stay. |
+| `Messages.Spectator` | `{player}` | Your last life is spent. All you can do now is watch the world you once lived in. |
+| `Messages.Drifter` | `{player}` | Your last life is spent. You wander the world as a drifter. |
+| `Messages.Exile` | `{player}` | Your last life is spent. You pass into the afterlife. |
 | `Messages.ReturnAt` | `{time}` | You will return to life: {time}. |
 | `Messages.NoReturn` | — | Time will not set you free. |
 | `Messages.TooFar` | — | Something holds you here. You cannot go any farther. |
 | `Messages.Timer` | `{time}` | Back in {time} |
-| `Messages.Returned` | `{player}` | You have returned from beyond. |
+| `Messages.Returned` | `{player}` | You return to the living. |
 | `Messages.RevivedRitual` | `{caster}` `{player}` | {caster} offered a temporal gear. You are alive again. |
 | `Messages.RevivedAdmin` | `{player}` | An unseen hand pulls you back into the world. |
-| `Messages.RitualDone` | `{player}` | The gear shatters. {player} will walk again. |
+| `Messages.RitualDone` | `{player}` | The gear shatters. {player} returns to the living. |
 | `Messages.RitualNobody` | — | Silence. Nobody is waiting to come back. |
-| `Messages.RitualChoose` | `{players}` | More than one player is waiting: {players}. Choose with /rebirth target &lt;name>, then offer the gear again. Not sent since 0.10: a window replaced it. |
 | `Messages.RitualCooldown` | `{player}` `{time}` | {player} cannot be called back yet. Try again after: {time}. |
-| `Messages.GearLives` | `{count}` `{lives}` | The gear binds you to this place. Lives: +{count}, {lives} in total. |
+| `Messages.GearLives` | `{count}` `{lives}` | The gear shatters. Lives: +{count}, {lives} in total. |
 | `Messages.LivesFull` | `{lives}` | You already have {lives} lives; gears will not give you more. |
 | `Messages.AnnounceOut` | `{player}` | {player} has lost their last life. |
 | `Messages.AnnounceRitual` | `{caster}` `{player}` | {caster} brought {player} back to life. |
-| `Messages.AnnounceReturned` | `{player}` | {player} has returned from beyond. |
+| `Messages.AnnounceReturned` | `{player}` | {player} returns to the living. |
 
 <!-- /reference -->
 

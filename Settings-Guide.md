@@ -310,7 +310,6 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 - During the 3.5 s hold of a real ritual the caster hears a rising sound and sees rust-coloured particles and a progress bar. A ritual that the server would refuse does not start; the gear stays and the caster gets the reason.
 - If more than one player can be brought back, a window lists them with name, form, time left and online state. The gear is used up only when the caster picks a player. Closing the window, walking away, dying or waiting about 30 s keeps the gear. The server checks everything again after the pick.
 - `/rebirth target <player>` chooses in advance and skips the window. The mod forgets the choice after the ritual, after the penalty of the player ends, and after a server restart.
-- `Messages.RitualChoose` is no longer sent: the window replaced it.
 - Candidates are players who are out of lives and online, and banned players (also offline) if `Ritual.CanLiftBan` is on.
 - `Ritual.ReviveAt` sets where the revived player appears: `Caster` (two blocks from the caster, in the direction of the block that the caster used the gear on; on free ground, never inside the caster), `InPlace` (where the player is now, at the nearest safe point on the ground; no teleport), `Body` (the place of death) or `Spawn` (the spawn point of the player). For a banned or offline player this happens at the next login.
 - `Ritual.CooldownHours` is the break before a ritual can revive **the same player** again. `0` means no break. `Messages.RitualCooldown` shows when the caster can try again. Rituals from before the break was switched on do not count.
@@ -323,7 +322,7 @@ Messages for the return: `Messages.Returned` and `Messages.AnnounceReturned` (ti
 - Marked places for rites: `/rebirth point set ritual`, `self` and `offer`. One that is not marked uses another that is (in that order), so one marked place serves all three; `/rebirth point show` says which.
 - The revived player gets `Return.Lives`, `Return.HealthPercent` and `Return.SatietyPercent`.
 - Warning: `Caster` works as a teleport to a friend. A friend who is out of lives can be brought to the caster from any place. The `Rift` and `Timeout` presets use it. To prevent this, use `InPlace`, `Body` or `Spawn`, and set a cooldown.
-- Related messages: `Messages.RitualDone`, `Messages.RitualNobody`, `Messages.RitualChoose`, `Messages.RitualCooldown`, `Messages.RevivedRitual`, `Messages.AnnounceRitual`.
+- Related messages: `Messages.RitualDone`, `Messages.RitualNobody`, `Messages.RitualCooldown`, `Messages.RevivedRitual`, `Messages.AnnounceRitual`.
 
 <!-- settings: Ritual.Where, Ritual.Range, Ritual.ReviveAt, Ritual.CooldownHours, Ritual.CanLiftBan, Ritual.NeedsGear, Ritual.HealthCost, Ritual.GearPaysHealth, Ritual.HealthMin, Ritual.Self, Ritual.Offer -->
 | Key | Values | Default | Presets that change it |
