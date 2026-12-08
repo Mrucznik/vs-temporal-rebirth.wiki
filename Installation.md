@@ -3,7 +3,7 @@ This page is for server admins. Players: see [What happens when you die](What-Ha
 
 ## Requirements
 
-- Vintage Story **1.22.7**. The mod declares this version as its dependency.
+- Vintage Story **1.22** (1.22.0 to 1.22.7). The mod declares 1.22.0 as its least game version.
 - The mod must run on the **server and on every client** (`requiredOnClient` and `requiredOnServer` are both true). The client draws the timer, the wisp, the echo and the barrier. Players do not need to install it by hand. When they join, the game offers to download the server's mods from the Mod DB.
 - Optional: the [Downed](Compatibility#downed) mod. Only the `Downs` and `DownsFinalDeath` values of `Lives.Count` need it.
 - Do **not** install Temporal Lives together with this mod. See [Compatibility](Compatibility#temporal-lives).

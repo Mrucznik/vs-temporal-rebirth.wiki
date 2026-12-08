@@ -32,7 +32,7 @@ The warning does not mean that something is broken. It tells you where to look i
 
 ## Game updates
 
-The mod is built for Vintage Story **1.22.7**. It changes some places in the game with Harmony patches. The mod applies each patch separately and logs a failure:
+The mod works on Vintage Story **1.22.0 to 1.22.7**: it is built on 1.22.7, and every game method it patches is the same in 1.22.0. It changes some places in the game with Harmony patches. The mod applies each patch separately and logs a failure:
 
 | Patch | Effect of a failure after a game update |
 |---|---|
