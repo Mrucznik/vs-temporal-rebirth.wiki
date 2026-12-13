@@ -26,7 +26,7 @@ At the first start the server writes `ModConfig/temporalrebirth.json` in its dat
 
 ## First-time setup
 
-1. **Choose a preset.** The default is `Ghost`. See the table below.
+1. **Choose a preset.** The default is `Ghost` on a dedicated server and `DontStarve` in single player. See the table below.
 2. **Mark the places that the preset needs.** Stand on the point and run `/rebirth point set start`. Use `return`, `ritual`, `self` or `offer` instead of `start` if your settings need them. When a needed place is missing, the answer to the command says so. See [Place and Exile](Settings-Guide#marked-places).
 3. **Check the result.** Run `/rebirth config show`. Then test a death with a spare character: run `/rebirth setlives <player> 0` and kill the player. See the [FAQ](FAQ).
 4. **Decide who can use admin commands.** See [Commands and Permissions](Commands-and-Permissions#privileges).
@@ -35,7 +35,7 @@ At the first start the server writes `ModConfig/temporalrebirth.json` in its dat
 
 | You want | Preset |
 |---|---|
-| The player waits as a ghost. Friends can shorten the wait. | `Ghost` (default) or `Rift` |
+| The player waits as a ghost. Friends can shorten the wait. | `Ghost` (default on a server) or `Rift` |
 | The player keeps playing, with limits. | `Drifter` |
 | The player waits for a time in a place built for the dead. | `Afterlife` |
 | The player cannot join the server for a time. | `Timeout` or `Hardcore` |

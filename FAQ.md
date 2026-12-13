@@ -49,7 +49,7 @@ Your server lets rifts bring players back for a piece of their maximum health (t
 The world's `playerlives` is probably unlimited (a negative value). Run `/worldconfig playerlives 3` and restart the server. Also look in the log for "Lives, ghosts and rituals are DISABLED" ([Compatibility](Compatibility#game-updates)).
 
 **Does the mod work in single player?**
-Yes. The mod runs on both sides, so it loads in single player. Set `playerlives` in the world. Do not use the `Ban` form in single player: a ban disconnects the player. Nobody has tested this case.
+Yes. The mod runs on both sides, so it loads in single player. Set `playerlives` in the world. In single player (also a world opened to LAN) the mod starts from the `DontStarve` preset: the ghost can come back alone at a rift, so nobody else is needed. A config file that already exists keeps its settings; run `/rebirth preset DontStarve` to switch (since 1.0.1). Do not use the `Ban` form in single player: a ban disconnects the player.
 
 **I changed the preset. Why is a player still a ghost?**
 The mod freezes form, place, time and return when a player loses the last life. A change applies to later deaths. To end the penalty of a player, run `/rebirth revive <player>`.

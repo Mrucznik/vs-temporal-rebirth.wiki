@@ -9,7 +9,7 @@ The mod keeps all settings in one file: `ModConfig/temporalrebirth.json` in the 
 - **Comments in the server language:** when the mod writes the file, it writes a comment above every setting. The language is the language of the server (English, Polish, German or Russian; English for any other language).
 - **`ConfigVersion`:** the version of the file format. If the file is for a newer version of the mod, the mod reads what it can and shows a warning.
 - **`ApplyPreset`:** empty by default. Write a preset name in it and restart the server. The mod applies the preset and clears the field. The mod keeps the Lives, Admin and Messages settings from the file. The preset replaces all other settings ([Presets](Presets#using-a-preset)).
-- **Missing file:** the mod creates it with the default values. If a file lacks some settings, the mod adds them and rewrites the file.
+- **Missing file:** the mod creates it with the default values. In single player (any world that is not a dedicated server) it creates it with the `DontStarve` preset, and settings missing from the file take that preset's values. If a file lacks some settings, the mod adds them and rewrites the file.
 - **`.bak` file:** each time the mod rewrites an existing file (a command, an import, a preset, a migration), it keeps the previous version as `temporalrebirth.json.bak`.
 - **Broken file:** the mod never overwrites a broken file by itself.
   - If the JSON is not readable, the server uses the defaults and logs the reason. It does so until you fix the file.
